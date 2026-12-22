@@ -1,0 +1,2649 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ocular Imaging Investigations — Offline Android Study Atlas for Ophthalmology</title>
+  <meta name="description" content="A completely offline Android study companion for ophthalmologists and ophthalmology trainees: Eye Atlas (592 cases, 1,551 images), Ultrasound, Orbital CT/MRI, Retinal OCT, Visual Field, 95 OSCE cases, and 75 Viva stations. Currently in closed testing on Google Play.">
+  <meta name="theme-color" content="#FBF7F0">
+  <link rel="icon" type="image/png" href="assets/app-icon-retina-tree-3d.png">
+  <style>
+    /* ==========================================================================
+       Warm Editorial Design Tokens — matched to Ocular Imaging Investigations UI
+       ========================================================================== */
+    :root {
+      --bg-cream: #FBF7F0;
+      --bg-sand: #F3ECE0;
+      --bg-sand-deep: #E8DDD0;
+      --surface: #FFFDFA;
+      --surface-warm: #FAF4EA;
+
+      --ink: #221913;
+      --ink-soft: #4F443B;
+      --ink-muted: #76695D;
+
+      --border: #E5D9C8;
+      --border-strong: #D3C1AA;
+
+      --terracotta: #B65128;
+      --terracotta-dark: #933D1B;
+      --terracotta-soft: #F7E7DF;
+
+      --amber: #9C6A17;
+      --amber-light: #C68D28;
+      --amber-soft: #F7EEE0;
+
+      --teal: #15665A;
+      --teal-dark: #0F4F46;
+      --teal-soft: #E8F4F1;
+
+      --slate: #2B6782;
+      --slate-soft: #E9F2F6;
+
+      --plum: #6A498A;
+      --plum-soft: #F2ECF7;
+
+      --sage: #2D7349;
+      --sage-soft: #E9F4EC;
+
+      --berry: #8C3C64;
+      --berry-soft: #F7EBF1;
+
+      --espresso: #201610;
+      --espresso-soft: #2E2119;
+
+      --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, "Noto Serif", Georgia, "Liberation Serif", "DejaVu Serif", serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --font-arabic: "Noto Naskh Arabic", "Geeza Pro", "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif;
+
+      --radius-sm: 10px;
+      --radius-md: 16px;
+      --radius-lg: 24px;
+      --radius-xl: 32px;
+
+      --shadow-xs: 0 1px 2px rgba(34, 25, 19, 0.05);
+      --shadow-sm: 0 4px 16px rgba(34, 25, 19, 0.06), 0 1px 3px rgba(34, 25, 19, 0.04);
+      --shadow-md: 0 14px 36px rgba(34, 25, 19, 0.09), 0 3px 10px rgba(34, 25, 19, 0.05);
+      --shadow-phone: 0 24px 60px rgba(32, 22, 16, 0.22), 0 6px 18px rgba(32, 22, 16, 0.12);
+
+      --container: 1140px;
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* ==========================================================================
+       Reset & Base Typography
+       ========================================================================== */
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      margin: 0;
+      font-family: var(--font-sans);
+      font-size: 16px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+      background-color: var(--bg-cream);
+      background-image:
+        radial-gradient(circle at 12% 0%, rgba(198, 141, 40, 0.08), transparent 36%),
+        radial-gradient(circle at 88% 8%, rgba(182, 81, 40, 0.07), transparent 34%);
+      text-rendering: optimizeLegibility;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button {
+      font: inherit;
+      color: inherit;
+      cursor: pointer;
+    }
+
+    h1, h2, h3, h4 {
+      margin: 0;
+      font-family: var(--font-serif);
+      color: var(--ink);
+      font-weight: 700;
+      letter-spacing: -0.02em;
+      line-height: 1.16;
+    }
+
+    p {
+      margin: 0;
+    }
+
+    :focus-visible {
+      outline: 2.5px solid var(--terracotta);
+      outline-offset: 3px;
+      border-radius: 6px;
+    }
+
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: 12px;
+      background: var(--espresso);
+      color: var(--bg-cream);
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-weight: 600;
+      z-index: 1000;
+    }
+
+    .skip-link:focus {
+      left: 16px;
+    }
+
+    .container {
+      width: 100%;
+      max-width: var(--container);
+      margin: 0 auto;
+      padding: 0 20px;
+    }
+
+    .section {
+      padding: 68px 0;
+    }
+
+    .section--sand {
+      background-color: var(--bg-sand);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      font-family: var(--font-sans);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 14px;
+    }
+
+    .eyebrow::before {
+      content: "";
+      width: 18px;
+      height: 1.5px;
+      background: currentColor;
+      border-radius: 2px;
+    }
+
+    .section-head {
+      max-width: 680px;
+      margin-bottom: 40px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(28px, 4.2vw, 40px);
+      margin-bottom: 14px;
+    }
+
+    .section-head p {
+      font-size: 17px;
+      color: var(--ink-soft);
+      line-height: 1.7;
+    }
+
+    /* ==========================================================================
+       Buttons
+       ========================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 13px 24px;
+      border-radius: 999px;
+      font-size: 15px;
+      font-weight: 600;
+      line-height: 1.2;
+      border: 1.5px solid transparent;
+      transition: transform 0.18s var(--ease), background-color 0.18s var(--ease), border-color 0.18s var(--ease), box-shadow 0.18s var(--ease);
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn--primary {
+      background: var(--terracotta);
+      color: #FFFDF9;
+      box-shadow: 0 6px 18px rgba(182, 81, 40, 0.26);
+    }
+
+    .btn--primary:hover {
+      background: var(--terracotta-dark);
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(147, 61, 27, 0.30);
+    }
+
+    .btn--secondary {
+      background: var(--surface);
+      color: var(--ink);
+      border-color: var(--border-strong);
+      box-shadow: var(--shadow-xs);
+    }
+
+    .btn--secondary:hover {
+      background: var(--surface-warm);
+      border-color: var(--terracotta);
+      color: var(--terracotta-dark);
+    }
+
+    .btn--teal {
+      background: var(--teal);
+      color: #FFFFFF;
+      box-shadow: 0 6px 16px rgba(21, 102, 90, 0.22);
+    }
+
+    .btn--teal:hover {
+      background: var(--teal-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn--amber {
+      background: #E2A842;
+      color: var(--espresso);
+      font-weight: 700;
+      box-shadow: 0 8px 24px rgba(226, 168, 66, 0.28);
+    }
+
+    .btn--amber:hover {
+      background: #ECB757;
+      transform: translateY(-1px);
+    }
+
+    .btn--sm {
+      padding: 9px 18px;
+      font-size: 14px;
+    }
+
+    /* ==========================================================================
+       Header / Navigation
+       ========================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 90;
+      background: rgba(251, 247, 240, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      min-height: 68px;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 10px;
+      object-fit: cover;
+      flex-shrink: 0;
+      box-shadow: 0 2px 8px rgba(32, 22, 16, 0.2), inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .brand-name {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.15;
+      letter-spacing: -0.01em;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      font-weight: 600;
+      color: var(--amber);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .nav-desktop {
+      display: none;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .nav-desktop a {
+      font-size: 14px;
+      font-weight: 500;
+      color: var(--ink-soft);
+      transition: color 0.16s ease;
+    }
+
+    .nav-desktop a:hover {
+      color: var(--terracotta);
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-cta-desktop {
+      display: none;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 40px;
+      height: 40px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+    }
+
+    .nav-mobile {
+      display: none;
+      border-top: 1px solid var(--border);
+      background: var(--bg-cream);
+      padding: 16px 20px 22px;
+    }
+
+    .nav-mobile.is-open {
+      display: block;
+    }
+
+    .nav-mobile-links {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 16px;
+    }
+
+    .nav-mobile-links a {
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 15px;
+      font-weight: 500;
+      color: var(--ink);
+    }
+
+    .nav-mobile-links a:hover {
+      background: var(--bg-sand);
+    }
+
+    /* ==========================================================================
+       Hero Section
+       ========================================================================== */
+    .hero {
+      padding: 40px 0 64px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 44px;
+      align-items: center;
+    }
+
+    .trust-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 9px;
+      padding: 7px 15px 7px 11px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      border: 1px solid rgba(21, 102, 90, 0.28);
+      font-size: 13px;
+      font-weight: 500;
+      line-height: 1.35;
+      color: var(--teal-dark);
+      margin-bottom: 20px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .trust-badge strong {
+      font-weight: 700;
+      color: var(--teal-dark);
+    }
+
+    .trust-badge svg {
+      color: var(--teal);
+      flex-shrink: 0;
+    }
+
+    .hero-identity {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      margin-bottom: 20px;
+    }
+
+    .hero-app-icon {
+      width: 72px;
+      height: 72px;
+      border-radius: 18px;
+      object-fit: cover;
+      flex-shrink: 0;
+      box-shadow:
+        0 12px 26px rgba(32, 22, 16, 0.24),
+        0 2px 6px rgba(182, 81, 40, 0.18),
+        inset 0 0 0 1px rgba(235, 190, 118, 0.35);
+    }
+
+    .hero-kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 4px;
+    }
+
+    .hero-platform {
+      font-size: 14px;
+      color: var(--ink-muted);
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 6vw, 54px);
+      line-height: 1.09;
+      margin-bottom: 16px;
+      max-width: 16ch;
+    }
+
+    .hero-arabic {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      max-width: 540px;
+      margin: 0 0 20px;
+      padding: 11px 16px 12px 18px;
+      direction: rtl;
+      text-align: right;
+      font-family: var(--font-arabic);
+      font-size: clamp(16.5px, 2.1vw, 19px);
+      font-weight: 600;
+      line-height: 1.75;
+      color: var(--terracotta-dark);
+      background: linear-gradient(270deg, rgba(247, 231, 223, 0.56) 0%, rgba(255, 253, 250, 0.72) 100%);
+      border: 1px solid rgba(182, 81, 40, 0.2);
+      border-inline-start: 3px solid var(--terracotta);
+      border-radius: 12px 4px 4px 12px;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .hero-arabic-diamond {
+      flex-shrink: 0;
+      width: 6px;
+      height: 6px;
+      margin-top: 0.72em;
+      background: var(--amber-light);
+      border-radius: 1px;
+      transform: rotate(45deg);
+    }
+
+    .hero-lead {
+      font-size: clamp(16.5px, 2vw, 18.5px);
+      line-height: 1.7;
+      color: var(--ink-soft);
+      max-width: 540px;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 14px;
+    }
+
+    .hero-trust-note {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      max-width: 540px;
+      margin-bottom: 20px;
+      padding: 10px 14px;
+      border-radius: var(--radius-sm);
+      background: rgba(232, 244, 241, 0.65);
+      border: 1px solid rgba(21, 102, 90, 0.2);
+      font-size: 13px;
+      line-height: 1.5;
+      color: var(--ink-soft);
+    }
+
+    .hero-trust-note svg {
+      color: var(--teal);
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .hero-trust-note strong {
+      color: var(--teal-dark);
+      font-weight: 700;
+    }
+
+    .hero-trust-ar {
+      display: block;
+      margin-top: 4px;
+      direction: rtl;
+      text-align: right;
+      font-family: var(--font-arabic);
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.6;
+      color: var(--teal-dark);
+    }
+
+    .hero-facts {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px 20px;
+      padding-top: 22px;
+      border-top: 1px solid var(--border);
+    }
+
+    .hero-fact {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      font-size: 13.5px;
+      font-weight: 500;
+      color: var(--ink-soft);
+    }
+
+    .hero-fact svg {
+      color: var(--amber);
+      flex-shrink: 0;
+    }
+
+    /* Hero Device Showcase */
+    .hero-visual {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      position: relative;
+    }
+
+    .hero-visual-stage {
+      position: relative;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      padding: 16px 0 10px;
+      width: 100%;
+    }
+
+    .hero-halo {
+      position: absolute;
+      width: 320px;
+      height: 320px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(198, 141, 40, 0.22) 0%, rgba(182, 81, 40, 0.10) 48%, transparent 74%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .phone-frame {
+      position: relative;
+      z-index: 1;
+      width: min(296px, 82vw);
+      padding: 10px;
+      border-radius: 36px;
+      background: linear-gradient(155deg, #33251D 0%, #1D140F 100%);
+      box-shadow: var(--shadow-phone), inset 0 0 0 1px rgba(255, 240, 220, 0.14);
+    }
+
+    .phone-screen {
+      border-radius: 26px;
+      overflow: hidden;
+      background: var(--bg-cream);
+      aspect-ratio: 9 / 16;
+      position: relative;
+    }
+
+    .phone-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .hero-screen-caption {
+      margin-top: 10px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      text-align: center;
+      min-height: 20px;
+    }
+
+    .hero-switcher {
+      margin-top: 18px;
+      display: inline-flex;
+      gap: 6px;
+      padding: 5px;
+      border-radius: 999px;
+      background: var(--bg-sand);
+      border: 1px solid var(--border);
+      z-index: 2;
+    }
+
+    .hero-switch-btn {
+      border: none;
+      background: transparent;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
+    }
+
+    .hero-switch-btn[aria-pressed="true"] {
+      background: var(--surface);
+      color: var(--ink);
+      box-shadow: var(--shadow-xs);
+    }
+
+    /* ==========================================================================
+       Intro & Editorial Metrics Ledger
+       ========================================================================== */
+    .intro-band {
+      padding: 52px 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .intro-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .intro-copy h2 {
+      font-size: clamp(24px, 3.6vw, 32px);
+      margin-bottom: 14px;
+    }
+
+    .intro-copy p {
+      font-size: 16.5px;
+      line-height: 1.75;
+      color: var(--ink-soft);
+      max-width: 60ch;
+    }
+
+    .intro-copy p + p {
+      margin-top: 12px;
+    }
+
+    .metrics-ledger {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 1px;
+      background: var(--border);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+    }
+
+    .metric-cell {
+      background: var(--bg-cream);
+      padding: 16px 14px;
+    }
+
+    .metric-value {
+      font-family: var(--font-serif);
+      font-size: clamp(28px, 4vw, 34px);
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.1;
+      margin-bottom: 4px;
+    }
+
+    .metric-value--accent {
+      color: var(--terracotta);
+    }
+
+    .metric-label {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-soft);
+      line-height: 1.35;
+    }
+
+    .metric-sub {
+      font-size: 12px;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    /* ==========================================================================
+       Seven Section Cards
+       ========================================================================== */
+    .group-label {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 10px;
+      margin: 34px 0 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .group-label:first-of-type {
+      margin-top: 0;
+    }
+
+    .group-label h3 {
+      font-size: 20px;
+      color: var(--ink);
+    }
+
+    .group-label span {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .module-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+      box-shadow: var(--shadow-xs);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+
+    .module-card:hover {
+      transform: translateY(-2px);
+      box-shadow: var(--shadow-sm);
+      border-color: var(--border-strong);
+    }
+
+    /* Featured Eye Atlas card */
+    .module-card--featured {
+      background: linear-gradient(135deg, #F0F8F6 0%, #FFFDFA 62%);
+      border-color: rgba(21, 102, 90, 0.24);
+      padding: 28px;
+    }
+
+    .featured-inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+      align-items: center;
+    }
+
+    .module-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .module-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .module-index {
+      font-family: var(--font-serif);
+      font-size: 13px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      color: var(--ink-muted);
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-sand);
+    }
+
+    .module-card h4 {
+      font-size: 22px;
+      margin-bottom: 8px;
+    }
+
+    .module-card--featured h4 {
+      font-size: clamp(24px, 3vw, 30px);
+    }
+
+    .module-desc {
+      font-size: 14.5px;
+      line-height: 1.65;
+      color: var(--ink-soft);
+      margin-bottom: 18px;
+    }
+
+    .stat-chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .stat-chip {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 5px;
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      background: var(--bg-cream);
+      border: 1px solid var(--border);
+      color: var(--ink-soft);
+    }
+
+    .stat-chip strong {
+      font-weight: 700;
+      color: var(--ink);
+    }
+
+    .featured-stats {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 10px;
+      padding: 16px;
+      border-radius: var(--radius-md);
+      background: rgba(255, 253, 250, 0.9);
+      border: 1px solid rgba(21, 102, 90, 0.16);
+    }
+
+    .featured-stat {
+      text-align: center;
+      padding: 6px 4px;
+    }
+
+    .featured-stat strong {
+      display: block;
+      font-family: var(--font-serif);
+      font-size: clamp(22px, 3vw, 28px);
+      color: var(--teal);
+      line-height: 1.1;
+    }
+
+    .featured-stat span {
+      display: block;
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-top: 4px;
+    }
+
+    .modules-grid-4,
+    .modules-grid-2 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    /* Subtle accent treatments matching the real Android app */
+    .icon--teal { background: var(--teal-soft); color: var(--teal); }
+    .icon--terracotta { background: var(--terracotta-soft); color: var(--terracotta); }
+    .icon--slate { background: var(--slate-soft); color: var(--slate); }
+    .icon--amber { background: var(--amber-soft); color: var(--amber); }
+    .icon--plum { background: var(--plum-soft); color: var(--plum); }
+    .icon--sage { background: var(--sage-soft); color: var(--sage); }
+    .icon--berry { background: var(--berry-soft); color: var(--berry); }
+
+    .module-card--osce {
+      background: linear-gradient(145deg, #F1F8F3 0%, #FFFDFA 65%);
+      border-color: rgba(45, 115, 73, 0.22);
+    }
+
+    .module-card--viva {
+      background: linear-gradient(145deg, #FAF1F5 0%, #FFFDFA 65%);
+      border-color: rgba(140, 60, 100, 0.22);
+    }
+
+    .module-bar {
+      height: 3px;
+      border-radius: 3px;
+      background: var(--bg-sand-deep);
+      margin-top: 18px;
+      overflow: hidden;
+    }
+
+    .module-bar > span {
+      display: block;
+      height: 100%;
+      border-radius: 3px;
+    }
+
+    /* ==========================================================================
+       Features + Interactive Spot Diagnosis Reveal Demo
+       ========================================================================== */
+    .features-layout {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 36px;
+      align-items: start;
+    }
+
+    .feature-list {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    .feature-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 20px 22px;
+      display: flex;
+      gap: 16px;
+      align-items: flex-start;
+      box-shadow: var(--shadow-xs);
+    }
+
+    .feature-icon {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: var(--amber-soft);
+      color: var(--terracotta);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .feature-card h3 {
+      font-size: 18px;
+      margin-bottom: 5px;
+    }
+
+    .feature-card p {
+      font-size: 14.5px;
+      line-height: 1.6;
+      color: var(--ink-soft);
+    }
+
+    /* Spot Diagnosis interactive card */
+    .spot-demo {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      padding: 24px;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      text-align: center;
+    }
+
+    .spot-demo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 12px;
+      border-radius: 999px;
+      background: var(--teal-soft);
+      color: var(--teal);
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      margin-bottom: 10px;
+    }
+
+    .spot-demo h3 {
+      font-size: 22px;
+      margin-bottom: 6px;
+    }
+
+    .spot-demo-sub {
+      font-size: 14px;
+      color: var(--ink-muted);
+      max-width: 34ch;
+      margin-bottom: 18px;
+    }
+
+    .spot-phone {
+      width: min(264px, 76vw);
+      padding: 9px;
+      border-radius: 32px;
+      background: linear-gradient(155deg, #33251D 0%, #1D140F 100%);
+      box-shadow: var(--shadow-md);
+      margin-bottom: 18px;
+    }
+
+    .spot-phone .phone-screen {
+      border-radius: 23px;
+    }
+
+    .spot-controls {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 10px;
+      width: 100%;
+    }
+
+    .spot-caption {
+      margin-top: 12px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      min-height: 20px;
+    }
+
+    /* ==========================================================================
+       Screenshots Gallery
+       ========================================================================== */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+      gap: 20px;
+    }
+
+    .shot-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      box-shadow: var(--shadow-xs);
+      transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), border-color 0.2s var(--ease);
+    }
+
+    .shot-card:hover {
+      transform: translateY(-3px);
+      box-shadow: var(--shadow-md);
+      border-color: var(--border-strong);
+    }
+
+    .shot-trigger {
+      display: block;
+      width: 100%;
+      padding: 0;
+      border: none;
+      background: transparent;
+      text-align: left;
+    }
+
+    .shot-bezel {
+      border-radius: 20px;
+      padding: 7px;
+      background: #231913;
+      box-shadow: 0 8px 20px rgba(32, 22, 16, 0.14);
+      margin-bottom: 14px;
+    }
+
+    .shot-screen {
+      border-radius: 14px;
+      overflow: hidden;
+      aspect-ratio: 9 / 16;
+      background: var(--bg-cream);
+    }
+
+    .shot-screen img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+      transition: transform 0.3s var(--ease);
+    }
+
+    .shot-card:hover .shot-screen img {
+      transform: scale(1.02);
+    }
+
+    .shot-step {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--terracotta);
+      margin-bottom: 4px;
+    }
+
+    .shot-card h3 {
+      font-size: 17px;
+      margin-bottom: 5px;
+    }
+
+    .shot-card p {
+      font-size: 13.5px;
+      line-height: 1.55;
+      color: var(--ink-muted);
+    }
+
+    .gallery-hint {
+      margin-top: 18px;
+      font-size: 13px;
+      color: var(--ink-muted);
+      display: flex;
+      align-items: center;
+      gap: 7px;
+    }
+
+    /* ==========================================================================
+       Join the Closed Test Section
+       ========================================================================== */
+    .join-card {
+      background: linear-gradient(145deg, var(--espresso) 0%, #2C1D15 58%, #3A251A 100%);
+      color: #F6EFE6;
+      border-radius: var(--radius-xl);
+      padding: 36px 24px;
+      position: relative;
+      overflow: hidden;
+      box-shadow: 0 24px 56px rgba(32, 22, 16, 0.24);
+      border: 1px solid rgba(226, 168, 66, 0.24);
+    }
+
+    .join-card::before {
+      content: "";
+      position: absolute;
+      right: -80px;
+      top: -80px;
+      width: 300px;
+      height: 300px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(226, 168, 66, 0.22), transparent 68%);
+      pointer-events: none;
+    }
+
+    .join-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 32px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .join-eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: rgba(226, 168, 66, 0.14);
+      border: 1px solid rgba(226, 168, 66, 0.34);
+      color: #F2C97D;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 18px;
+    }
+
+    .join-card h2 {
+      color: #FFFBF5;
+      font-size: clamp(28px, 4.4vw, 40px);
+      margin-bottom: 14px;
+    }
+
+    .join-lead {
+      font-size: 16px;
+      line-height: 1.7;
+      color: #DFD2C2;
+      max-width: 52ch;
+      margin-bottom: 24px;
+    }
+
+    .join-steps {
+      list-style: none;
+      margin: 0;
+      padding: 0;
+      display: grid;
+      gap: 14px;
+    }
+
+    .join-steps li {
+      display: flex;
+      gap: 13px;
+      align-items: flex-start;
+      font-size: 14.5px;
+      color: #E8DDD0;
+    }
+
+    .step-num {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(226, 168, 66, 0.18);
+      border: 1px solid rgba(226, 168, 66, 0.42);
+      color: #F3CB81;
+      font-family: var(--font-serif);
+      font-size: 13px;
+      font-weight: 700;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .join-panel {
+      background: rgba(255, 252, 247, 0.06);
+      border: 1px solid rgba(255, 240, 220, 0.15);
+      border-radius: var(--radius-lg);
+      padding: 24px;
+    }
+
+    .join-panel-head {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      padding-bottom: 16px;
+      margin-bottom: 18px;
+      border-bottom: 1px solid rgba(255, 240, 220, 0.12);
+    }
+
+    .join-panel-icon {
+      width: 48px;
+      height: 48px;
+      border-radius: 12px;
+      flex-shrink: 0;
+    }
+
+    .join-panel-head h3 {
+      color: #FFFBF5;
+      font-size: 19px;
+      margin-bottom: 2px;
+    }
+
+    .join-panel-head p {
+      font-size: 13px;
+      color: #D2C3B2;
+    }
+
+    .field {
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      display: block;
+      font-size: 13px;
+      font-weight: 600;
+      color: #EFE4D6;
+      margin-bottom: 6px;
+    }
+
+    .field input,
+    .field select {
+      width: 100%;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 240, 220, 0.22);
+      background: rgba(20, 14, 10, 0.55);
+      color: #FFFBF5;
+      font: inherit;
+      font-size: 15px;
+    }
+
+    .field input::placeholder {
+      color: #A99A8A;
+    }
+
+    .field select option {
+      background: #221913;
+      color: #FFFBF5;
+    }
+
+    .join-submit-row {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .join-submit-row .btn {
+      width: 100%;
+    }
+
+    .join-trust {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 11px;
+      background: rgba(21, 102, 90, 0.2);
+      border: 1px solid rgba(114, 210, 194, 0.3);
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #E3F3EF;
+    }
+
+    .join-trust svg {
+      color: #8CD9CA;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .join-trust strong {
+      color: #FFFFFF;
+      font-weight: 700;
+    }
+
+    .join-trust-ar {
+      display: block;
+      margin-top: 4px;
+      direction: rtl;
+      text-align: right;
+      font-family: var(--font-arabic);
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.6;
+      color: #A8E6DA;
+    }
+
+    .join-note {
+      font-size: 12.5px;
+      line-height: 1.5;
+      color: #C2B3A2;
+      margin-top: 10px;
+    }
+
+    .join-feedback {
+      margin-top: 14px;
+      padding: 13px 15px;
+      border-radius: 12px;
+      background: rgba(21, 102, 90, 0.28);
+      border: 1px solid rgba(114, 210, 194, 0.38);
+      color: #E7FAF6;
+      font-size: 13.5px;
+      line-height: 1.55;
+      display: none;
+    }
+
+    .join-feedback.is-visible {
+      display: block;
+    }
+
+    /* ==========================================================================
+       Footer
+       ========================================================================== */
+    .site-footer {
+      padding: 40px 0 48px;
+      border-top: 1px solid var(--border);
+      background: var(--bg-cream);
+    }
+
+    .footer-inner {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 20px;
+    }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .footer-brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
+    }
+
+    .footer-brand strong {
+      font-family: var(--font-serif);
+      font-size: 17px;
+      color: var(--ink);
+    }
+
+    .footer-disclaimer {
+      font-size: 13.5px;
+      line-height: 1.6;
+      color: var(--ink-muted);
+      max-width: 60ch;
+    }
+
+    .footer-meta {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px 24px;
+      padding-top: 20px;
+      border-top: 1px solid var(--border);
+      font-size: 13px;
+      color: var(--ink-muted);
+    }
+
+    .footer-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+    }
+
+    .footer-links a:hover {
+      color: var(--terracotta);
+    }
+
+    /* ==========================================================================
+       Lightbox Modal (Vanilla JS)
+       ========================================================================== */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      z-index: 200;
+      background: rgba(24, 17, 13, 0.88);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .lightbox.is-open {
+      display: flex;
+    }
+
+    .lightbox-dialog {
+      width: 100%;
+      max-width: 440px;
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      padding: 18px;
+      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.45);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .lightbox-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .lightbox-title {
+      font-family: var(--font-serif);
+      font-size: 18px;
+      color: var(--ink);
+    }
+
+    .lightbox-close {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border);
+      background: var(--bg-cream);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 20px;
+      line-height: 1;
+    }
+
+    .lightbox-stage {
+      border-radius: 18px;
+      overflow: hidden;
+      background: #1B130E;
+      display: flex;
+      justify-content: center;
+      max-height: 68vh;
+    }
+
+    .lightbox-stage img {
+      max-height: 68vh;
+      width: auto;
+      object-fit: contain;
+    }
+
+    .lightbox-foot {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .lightbox-caption {
+      font-size: 13.5px;
+      color: var(--ink-soft);
+      line-height: 1.45;
+    }
+
+    .lightbox-nav {
+      display: flex;
+      gap: 8px;
+      flex-shrink: 0;
+    }
+
+    .lightbox-nav button {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-cream);
+      color: var(--ink);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    /* ==========================================================================
+       Responsive Breakpoints (Mobile-first)
+       ========================================================================== */
+    @media (min-width: 640px) {
+      .container {
+        padding: 0 28px;
+      }
+
+      .metric-cell {
+        padding: 20px 18px;
+      }
+
+      .metrics-ledger {
+        grid-template-columns: repeat(4, 1fr);
+      }
+
+      .modules-grid-4,
+      .modules-grid-2 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .feature-list {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .join-card {
+        padding: 44px 40px;
+      }
+    }
+
+    @media (min-width: 900px) {
+      .section {
+        padding: 88px 0;
+      }
+
+      .nav-desktop {
+        display: flex;
+      }
+
+      .nav-cta-desktop {
+        display: inline-flex;
+      }
+
+      .menu-toggle,
+      .nav-mobile {
+        display: none !important;
+      }
+
+      .hero {
+        padding: 58px 0 84px;
+      }
+
+      .hero-grid {
+        grid-template-columns: 1.15fr 0.85fr;
+        gap: 48px;
+      }
+
+      .intro-layout {
+        grid-template-columns: 1.05fr 1fr;
+        gap: 48px;
+        align-items: center;
+      }
+
+      .metrics-ledger {
+        grid-template-columns: repeat(2, 1fr);
+      }
+
+      .featured-inner {
+        grid-template-columns: 1.25fr 0.95fr;
+        gap: 32px;
+      }
+
+      .features-layout {
+        grid-template-columns: 1.2fr 0.8fr;
+        gap: 36px;
+        align-items: center;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(5, 1fr);
+        gap: 16px;
+      }
+
+      .join-grid {
+        grid-template-columns: 1.1fr 0.9fr;
+        gap: 48px;
+        align-items: center;
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html {
+        scroll-behavior: auto;
+      }
+      *, *::before, *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ======================================================================
+       Header
+       ====================================================================== -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a class="brand" href="#top" aria-label="Ocular Imaging Investigations home">
+        <img class="brand-icon" src="assets/app-icon-retina-tree-3d.png" alt="Ocular Imaging Investigations app icon" width="38" height="38">
+        <span class="brand-text">
+          <span class="brand-name">Ocular Imaging</span>
+          <span class="brand-sub">Investigations · Android</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary">
+        <a href="#modules">7 Sections</a>
+        <a href="#features">Features</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#join">Closed Test</a>
+      </nav>
+
+      <div class="header-actions">
+        <a class="btn btn--primary btn--sm nav-cta-desktop" href="#join">Join Closed Test</a>
+        <button class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <line x1="4" y1="7" x2="20" y2="7"></line>
+            <line x1="4" y1="12" x2="20" y2="12"></line>
+            <line x1="4" y1="17" x2="20" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav id="mobile-nav" class="nav-mobile" aria-label="Mobile navigation">
+      <div class="nav-mobile-links">
+        <a href="#modules">7 Sections</a>
+        <a href="#features">Features</a>
+        <a href="#screenshots">Screenshots</a>
+        <a href="#join">Join the Closed Test</a>
+      </div>
+      <a class="btn btn--primary" href="#join" style="width:100%;">Join Closed Test</a>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- ====================================================================
+         Hero
+         ==================================================================== -->
+    <section id="top" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="trust-badge">
+            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+            <span><strong>Officially on Google Play</strong> — Closed Testing · Public Release Soon</span>
+          </div>
+
+          <div class="hero-identity">
+            <img class="hero-app-icon" src="assets/app-icon-retina-tree-3d.png" alt="3D retinal vascular tree app icon for Ocular Imaging Investigations" width="72" height="72" fetchpriority="high">
+            <div>
+              <div class="hero-kicker">Android Educational Reference</div>
+              <div class="hero-platform">Built for ophthalmologists &amp; trainees</div>
+            </div>
+          </div>
+
+          <h1>Ocular Imaging Investigations</h1>
+
+          <div class="hero-arabic" dir="rtl" lang="ar">
+            <span class="hero-arabic-diamond" aria-hidden="true"></span>
+            <p>تطبيق تعليمي لدراسة تصوير العين: أطلس حالات حقيقية واختبارات تفاعلية — بالكامل دون اتصال بالإنترنت</p>
+          </div>
+
+          <p class="hero-lead">
+            A calm, completely offline visual atlas and examination workbook for studying ocular imaging — uniting 592 Spot Diagnosis cases, four core imaging modalities, 95 OSCE cases, and 75 timed Viva stations on Android.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn--primary" href="#join">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 3v12"></path>
+                <path d="m7 10 5 5 5-5"></path>
+                <path d="M5 21h14"></path>
+              </svg>
+              Join the Closed Test
+            </a>
+            <a class="btn btn--secondary" href="#screenshots">Preview App Screens</a>
+          </div>
+
+          <div class="hero-trust-note">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+              <path d="m9 12 2 2 4-4"></path>
+            </svg>
+            <div>
+              <p><strong>Distributed safely through Google Play</strong> — no APK downloads, no third-party installers. Currently in closed testing; public release soon.</p>
+              <p class="hero-trust-ar" dir="rtl" lang="ar">متاح رسمياً عبر <bdi dir="ltr">Google Play</bdi></p>
+            </div>
+          </div>
+
+          <div class="hero-facts" aria-label="Core app guarantees">
+            <span class="hero-fact">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M2 2l20 20"></path>
+                <path d="M8.5 16.5a5 5 0 0 1 7 0"></path>
+                <path d="M2 8.82a15 15 0 0 1 4.17-2.65"></path>
+                <path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"></path>
+                <path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"></path>
+                <path d="M5 13a10 10 0 0 1 5.24-2.76"></path>
+                <line x1="12" y1="20" x2="12.01" y2="20"></line>
+              </svg>
+              100% Offline
+            </span>
+            <span class="hero-fact">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <circle cx="12" cy="12" r="9"></circle>
+                <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
+              </svg>
+              No Ads
+            </span>
+            <span class="hero-fact">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                <path d="m9 12 2 2 4-4"></path>
+              </svg>
+              No Account Required
+            </span>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-visual-stage">
+            <div class="hero-halo" aria-hidden="true"></div>
+
+            <div class="phone-frame">
+              <div class="phone-screen">
+                <img id="hero-phone-img" src="assets/01-home.png" alt="Ocular Imaging Investigations home screen showing Clinical Atlas, Imaging Modalities, and Exam Preparation" width="1080" height="1920" fetchpriority="high">
+              </div>
+            </div>
+          </div>
+
+          <div class="hero-switcher" role="group" aria-label="Preview key app screens">
+            <button type="button" class="hero-switch-btn" data-hero-src="assets/01-home.png" data-hero-alt="Ocular Imaging Investigations home dashboard with all seven modules" data-hero-caption="Home dashboard — all 7 sections and daily study resume" aria-pressed="true">Home</button>
+            <button type="button" class="hero-switch-btn" data-hero-src="assets/02-atlas-locked.png" data-hero-alt="Spot Diagnosis test mode with diagnosis locked until revealed" data-hero-caption="Spot Diagnosis — diagnosis stays locked until you tap Reveal" aria-pressed="false">Spot Mode</button>
+            <button type="button" class="hero-switch-btn" data-hero-src="assets/04-oct-viewer.png" data-hero-alt="Retinal OCT viewer with macular findings and clinical pearl" data-hero-caption="Retinal OCT viewer — clinical pearls and 4-step reading guide" aria-pressed="false">OCT Viewer</button>
+          </div>
+          <p id="hero-screen-caption" class="hero-screen-caption">Home dashboard — all 7 sections and daily study resume</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Short Intro & At-a-Glance Metrics
+         ==================================================================== -->
+    <section class="intro-band" aria-labelledby="intro-heading">
+      <div class="container intro-layout">
+        <div class="intro-copy">
+          <div class="eyebrow">Why This App Exists</div>
+          <h2 id="intro-heading">Focused ophthalmic imaging study, built like a clinical monograph.</h2>
+          <p>
+            Ophthalmology trainees spend years stitching together pattern recognition across slit-lamp photographs, B-scan ultrasound, orbital CT and MRI, macular OCT, and Humphrey visual fields — often between clinics, on call, or preparing for high-stakes OSCE and Viva examinations.
+          </p>
+          <p>
+            <strong>Ocular Imaging Investigations</strong> gathers seven structured sections into one quiet, warm-toned Android workspace. Everything stays on your device, loads instantaneously without a signal, and lets you switch effortlessly between reading in Study Mode and testing recall in Spot Diagnosis mode.
+          </p>
+        </div>
+
+        <div class="metrics-ledger" aria-label="Content overview by numbers">
+          <div class="metric-cell">
+            <div class="metric-value metric-value--accent">592</div>
+            <div class="metric-label">Spot Diagnosis Cases</div>
+            <div class="metric-sub">1,551 real images · 18 chapters</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-value">719</div>
+            <div class="metric-label">Modality Figures</div>
+            <div class="metric-sub">Ultrasound, CT/MRI, OCT, VF</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-value">170</div>
+            <div class="metric-label">Exam Prep Stations</div>
+            <div class="metric-sub">95 OSCE cases · 75 Viva stations</div>
+          </div>
+          <div class="metric-cell">
+            <div class="metric-value">7</div>
+            <div class="metric-label">Integrated Sections</div>
+            <div class="metric-sub">100% offline · zero ads</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Seven Section Cards
+         ==================================================================== -->
+    <section id="modules" class="section" aria-labelledby="modules-heading">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Curriculum Architecture</div>
+          <h2 id="modules-heading">Seven sections covering atlas, imaging modalities, and exams.</h2>
+          <p>
+            Every section is organized by anatomical chapter or exam format, with chapter progress tracking, bookmarking, and instant cross-section search.
+          </p>
+        </div>
+
+        <!-- Group 1: Featured Clinical Atlas (Card 1 of 7) -->
+        <div class="group-label">
+          <h3>Clinical Atlas</h3>
+          <span>Core Visual Pattern Recognition</span>
+        </div>
+
+        <article class="module-card module-card--featured">
+          <div class="featured-inner">
+            <div>
+              <div class="module-top">
+                <span class="module-icon icon--teal" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
+                    <circle cx="12" cy="12" r="3"></circle>
+                  </svg>
+                </span>
+                <span class="module-index">01 / 07</span>
+              </div>
+              <h4>Eye Atlas</h4>
+              <p class="module-desc">
+                A comprehensive multi-panel ophthalmic image bank organized across 18 subspecialty chapters. Switch between open <strong>Study Mode</strong> and active <strong>Spot Diagnosis</strong> testing — examine each clinical panel first, commit to your differential, then tap to reveal the diagnosis and panel-by-panel findings.
+              </p>
+              <div class="stat-chips">
+                <span class="stat-chip"><strong>592</strong> Spot Diagnosis cases</span>
+                <span class="stat-chip"><strong>1,551</strong> real images</span>
+                <span class="stat-chip"><strong>18</strong> chapters</span>
+              </div>
+            </div>
+
+            <div class="featured-stats" aria-label="Eye Atlas numbers">
+              <div class="featured-stat">
+                <strong>592</strong>
+                <span>Cases</span>
+              </div>
+              <div class="featured-stat">
+                <strong>1,551</strong>
+                <span>Real Images</span>
+              </div>
+              <div class="featured-stat">
+                <strong>18</strong>
+                <span>Chapters</span>
+              </div>
+            </div>
+          </div>
+        </article>
+
+        <!-- Group 2: Four Imaging Modalities (Cards 2–5 of 7) -->
+        <div class="group-label">
+          <h3>Imaging Modalities</h3>
+          <span>719 Structured Figures</span>
+        </div>
+
+        <div class="modules-grid-4">
+          <!-- Card 2: Ocular Ultrasound -->
+          <article class="module-card">
+            <div>
+              <div class="module-top">
+                <span class="module-icon icon--terracotta" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="6" cy="12" r="2"></circle>
+                    <path d="M11 8.5a5 5 0 0 1 0 7"></path>
+                    <path d="M15 5.5a9.5 9.5 0 0 1 0 13"></path>
+                    <path d="M19 3a13 13 0 0 1 0 18"></path>
+                  </svg>
+                </span>
+                <span class="module-index">02 / 07</span>
+              </div>
+              <h4>Ocular Ultrasound</h4>
+              <p class="module-desc">
+                Systematic B-scan, ultrasound biomicroscopy (UBM), and Doppler sonography covering retinal detachment, vitreous hemorrhage, choroidal lesions, and anterior segment pathology.
+              </p>
+            </div>
+            <div>
+              <div class="stat-chips">
+                <span class="stat-chip"><strong>279</strong> figures</span>
+                <span class="stat-chip">B-scan · UBM · Doppler</span>
+              </div>
+              <div class="module-bar" aria-hidden="true"><span style="width:76%;background:var(--terracotta);"></span></div>
+            </div>
+          </article>
+
+          <!-- Card 3: Orbital Imaging CT/MRI -->
+          <article class="module-card">
+            <div>
+              <div class="module-top">
+                <span class="module-icon icon--slate" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="8"></circle>
+                    <circle cx="12" cy="12" r="3"></circle>
+                    <line x1="12" y1="2" x2="12" y2="5"></line>
+                    <line x1="12" y1="19" x2="12" y2="22"></line>
+                    <line x1="2" y1="12" x2="5" y2="12"></line>
+                    <line x1="19" y1="12" x2="22" y2="12"></line>
+                  </svg>
+                </span>
+                <span class="module-index">03 / 07</span>
+              </div>
+              <h4>Orbital Imaging CT/MRI</h4>
+              <p class="module-desc">
+                Cross-sectional orbital and neuro-ophthalmic radiology spanning thyroid eye disease, orbital trauma, optic nerve tumors, vascular anomalies, and inflammatory syndromes.
+              </p>
+            </div>
+            <div>
+              <div class="stat-chips">
+                <span class="stat-chip"><strong>50</strong> chapters</span>
+                <span class="stat-chip"><strong>345</strong> images</span>
+                <span class="stat-chip"><strong>109</strong> figures</span>
+              </div>
+              <div class="module-bar" aria-hidden="true"><span style="width:68%;background:var(--slate);"></span></div>
+            </div>
+          </article>
+
+          <!-- Card 4: Retinal OCT -->
+          <article class="module-card">
+            <div>
+              <div class="module-top">
+                <span class="module-icon icon--amber" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 8c3-2 6 2 9 0s6 2 9 0"></path>
+                    <path d="M3 13c3-2 6 2 9 0s6 2 9 0"></path>
+                    <path d="M3 18c3-2 6 2 9 0s6 2 9 0"></path>
+                  </svg>
+                </span>
+                <span class="module-index">04 / 07</span>
+              </div>
+              <h4>Retinal OCT</h4>
+              <p class="module-desc">
+                Layer-by-layer OCT, OCT angiography, and fundus correlation with concise clinical pearls and 4-step structured reading guides for macular and vitreoretinal disease.
+              </p>
+            </div>
+            <div>
+              <div class="stat-chips">
+                <span class="stat-chip"><strong>64</strong> chapters</span>
+                <span class="stat-chip"><strong>287</strong> figures</span>
+                <span class="stat-chip">OCT · OCTA · Fundus</span>
+              </div>
+              <div class="module-bar" aria-hidden="true"><span style="width:84%;background:var(--amber);"></span></div>
+            </div>
+          </article>
+
+          <!-- Card 5: Visual Field Humphrey -->
+          <article class="module-card">
+            <div>
+              <div class="module-top">
+                <span class="module-icon icon--plum" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9"></circle>
+                    <line x1="12" y1="3" x2="12" y2="21"></line>
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"></circle>
+                  </svg>
+                </span>
+                <span class="module-index">05 / 07</span>
+              </div>
+              <h4>Visual Field Humphrey</h4>
+              <p class="module-desc">
+                Automated perimetry interpretation pairing Humphrey printouts with visual pathway localization — from glaucomatous arcuate defects to chiasmal and retrochiasmal lesions.
+              </p>
+            </div>
+            <div>
+              <div class="stat-chips">
+                <span class="stat-chip"><strong>44</strong> figures</span>
+                <span class="stat-chip">Humphrey · Path Map</span>
+              </div>
+              <div class="module-bar" aria-hidden="true"><span style="width:60%;background:var(--plum);"></span></div>
+            </div>
+          </article>
+        </div>
+
+        <!-- Group 3: Exam Preparation (Cards 6–7 of 7) -->
+        <div class="group-label">
+          <h3>Exam Preparation</h3>
+          <span>OSCE &amp; Viva Practice</span>
+        </div>
+
+        <div class="modules-grid-2">
+          <!-- Card 6: OSCE Cases -->
+          <article class="module-card module-card--osce">
+            <div>
+              <div class="module-top">
+                <span class="module-icon icon--sage" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="8" y="2" width="8" height="4" rx="1"></rect>
+                    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
+                    <path d="m9 14 2 2 4-4"></path>
+                  </svg>
+                </span>
+                <span class="module-index">06 / 07</span>
+              </div>
+              <h4>OSCE Cases</h4>
+              <p class="module-desc">
+                Structured clinical examination scenarios modeled on postgraduate ophthalmology OSCE circuits, complete with due-for-review queues and concise scoring checkpoints.
+              </p>
+            </div>
+            <div class="stat-chips">
+              <span class="stat-chip"><strong>95</strong> OSCE cases</span>
+              <span class="stat-chip">Structured checklists</span>
+            </div>
+          </article>
+
+          <!-- Card 7: Viva Stations -->
+          <article class="module-card module-card--viva">
+            <div>
+              <div class="module-top">
+                <span class="module-icon icon--berry" aria-hidden="true">
+                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="13" r="8"></circle>
+                    <path d="M12 9v4l2.5 1.5"></path>
+                    <path d="M9 2h6"></path>
+                    <path d="M12 2v3"></path>
+                  </svg>
+                </span>
+                <span class="module-index">07 / 07</span>
+              </div>
+              <h4>Viva Stations</h4>
+              <p class="module-desc">
+                Focused 5-minute timed oral-exam stations built to sharpen clinical presentation, differential ordering, and imaging-based management under exam pressure.
+              </p>
+            </div>
+            <div class="stat-chips">
+              <span class="stat-chip"><strong>75</strong> Viva stations</span>
+              <span class="stat-chip">Timed 5m drills</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Features + Interactive Spot Mode Reveal Showcase
+         ==================================================================== -->
+    <section id="features" class="section section--sand" aria-labelledby="features-heading">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Designed for Real Study Habits</div>
+          <h2 id="features-heading">Everything stays offline, searchable, and free of distractions.</h2>
+          <p>
+            No streaming delays, no logins, and no pop-ups interrupting a case review. Built to feel fast on any Android handset, whether in clinic or on a flight.
+          </p>
+        </div>
+
+        <div class="features-layout">
+          <div class="feature-list">
+            <article class="feature-card">
+              <span class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="11" cy="11" r="7"></circle>
+                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+                </svg>
+              </span>
+              <div>
+                <h3>Smart Cross-Section Search</h3>
+                <p>Look up any pathology, sign, or anatomical term once to surface matching cases across the Eye Atlas, all four imaging modalities, OSCEs, and Viva stations.</p>
+              </div>
+            </article>
+
+            <article class="feature-card">
+              <span class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <rect x="3" y="11" width="18" height="11" rx="2"></rect>
+                  <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
+                </svg>
+              </span>
+              <div>
+                <h3>Study Mode &amp; Spot Diagnosis Reveal</h3>
+                <p>Read openly in Study Mode or flip to Spot Mode to lock the diagnosis until you test yourself, then mark each case as <em>Got it</em> or <em>Review</em>.</p>
+              </div>
+            </article>
+
+            <article class="feature-card">
+              <span class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M2 2l20 20"></path>
+                  <path d="M8.5 16.5a5 5 0 0 1 7 0"></path>
+                  <path d="M5 13a10 10 0 0 1 5.24-2.76"></path>
+                  <path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"></path>
+                  <line x1="12" y1="20" x2="12.01" y2="20"></line>
+                </svg>
+              </span>
+              <div>
+                <h3>100% Offline Content</h3>
+                <p>All cases, clinical images, pearls, and reading guides are packaged locally — instant access in hospital wards, operating suites, and areas without Wi-Fi.</p>
+              </div>
+            </article>
+
+            <article class="feature-card">
+              <span class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+              </span>
+              <div>
+                <h3>No Ads, No Account</h3>
+                <p>Zero banners, zero trackers, and no sign-up walls. Open the app and resume your last chapter immediately with all study statistics stored privately on-device.</p>
+              </div>
+            </article>
+
+            <article class="feature-card">
+              <span class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
+                </svg>
+              </span>
+              <div>
+                <h3>Clinical Pearls &amp; 4-Step Guides</h3>
+                <p>Pinch-to-zoom multi-panel figures paired with concise high-yield clinical pearls and structured step-by-step image reading guides.</p>
+              </div>
+            </article>
+
+            <article class="feature-card">
+              <span class="feature-icon" aria-hidden="true">
+                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <line x1="18" y1="20" x2="18" y2="10"></line>
+                  <line x1="12" y1="20" x2="12" y2="4"></line>
+                  <line x1="6" y1="20" x2="6" y2="14"></line>
+                </svg>
+              </span>
+              <div>
+                <h3>Module &amp; Chapter Progress</h3>
+                <p>Track studied figures, saved bookmarks, review-later queues, and chapter-by-chapter completion rates across every modality.</p>
+              </div>
+            </article>
+          </div>
+
+          <!-- Interactive Spot Diagnosis Reveal Demo using the two real Atlas screenshots -->
+          <aside class="spot-demo" aria-label="Interactive Spot Diagnosis mode preview">
+            <span class="spot-demo-badge">Interactive Preview</span>
+            <h3>Spot Diagnosis Mode</h3>
+            <p class="spot-demo-sub">
+              Tap below to preview how diagnoses stay locked until you are ready to reveal the findings.
+            </p>
+
+            <div class="spot-phone">
+              <div class="phone-screen">
+                <img id="spot-demo-img" src="assets/02-atlas-locked.png" alt="Spot Diagnosis screen showing clinical panel with diagnosis locked" width="1080" height="1920" loading="lazy">
+              </div>
+            </div>
+
+            <div class="spot-controls">
+              <button type="button" id="spot-toggle-btn" class="btn btn--teal btn--sm" aria-pressed="false">
+                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
+                  <circle cx="12" cy="12" r="3"></circle>
+                </svg>
+                <span>Reveal Diagnosis &amp; Findings</span>
+              </button>
+            </div>
+            <p id="spot-demo-caption" class="spot-caption">
+              Locked state — inspect each panel before revealing the answer.
+            </p>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Screenshots Gallery
+         ==================================================================== -->
+    <section id="screenshots" class="section" aria-labelledby="screenshots-heading">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Inside the Android App</div>
+          <h2 id="screenshots-heading">Warm, calm interfaces designed for long study sessions.</h2>
+          <p>
+            Select any screen below to inspect the actual Android interface up close — from the daily home dashboard to multi-panel OCT reading guides and chapter statistics.
+          </p>
+        </div>
+
+        <div class="gallery-grid">
+          <article class="shot-card">
+            <button type="button" class="shot-trigger" data-lightbox-index="0" aria-label="Enlarge Home Dashboard screenshot">
+              <div class="shot-bezel">
+                <div class="shot-screen">
+                  <img src="assets/01-home.png" alt="Home screen showing resume study card, Clinical Atlas, Imaging Modalities, and Exam Preparation" width="1080" height="1920" loading="lazy">
+                </div>
+              </div>
+              <div class="shot-step">01 · Home</div>
+              <h3>Unified Dashboard</h3>
+              <p>Resume your last figure, launch Spot Diagnosis, or jump straight into any modality or exam bank.</p>
+            </button>
+          </article>
+
+          <article class="shot-card">
+            <button type="button" class="shot-trigger" data-lightbox-index="1" aria-label="Enlarge Spot Diagnosis Locked screenshot">
+              <div class="shot-bezel">
+                <div class="shot-screen">
+                  <img src="assets/02-atlas-locked.png" alt="Eye Atlas Spot Mode with diagnosis hidden behind a reveal prompt" width="1080" height="1920" loading="lazy">
+                </div>
+              </div>
+              <div class="shot-step">02 · Spot Mode</div>
+              <h3>Locked Self-Test</h3>
+              <p>Switch panels cleanly and test your clinical recognition without premature spoiler text.</p>
+            </button>
+          </article>
+
+          <article class="shot-card">
+            <button type="button" class="shot-trigger" data-lightbox-index="2" aria-label="Enlarge Spot Diagnosis Revealed screenshot">
+              <div class="shot-bezel">
+                <div class="shot-screen">
+                  <img src="assets/03-atlas-revealed.png" alt="Eye Atlas Spot Mode after revealing diagnosis, panel findings, and Review or Got It actions" width="1080" height="1920" loading="lazy">
+                </div>
+              </div>
+              <div class="shot-step">03 · Reveal</div>
+              <h3>Panel-by-Panel Findings</h3>
+              <p>Reveal concise descriptions for every panel, then log the case for Review or mark Got It.</p>
+            </button>
+          </article>
+
+          <article class="shot-card">
+            <button type="button" class="shot-trigger" data-lightbox-index="3" aria-label="Enlarge Retinal OCT Viewer screenshot">
+              <div class="shot-bezel">
+                <div class="shot-screen">
+                  <img src="assets/04-oct-viewer.png" alt="Retinal OCT viewer displaying swipeable panels, diagnostic summary, clinical pearl, and 4-step reading guide" width="1080" height="1920" loading="lazy">
+                </div>
+              </div>
+              <div class="shot-step">04 · OCT Viewer</div>
+              <h3>Clinical Pearls &amp; Zoom</h3>
+              <p>Swipe panels, tap to zoom, and follow the 4-step reading guide alongside high-yield pearls.</p>
+            </button>
+          </article>
+
+          <article class="shot-card">
+            <button type="button" class="shot-trigger" data-lightbox-index="4" aria-label="Enlarge Progress Analytics screenshot">
+              <div class="shot-bezel">
+                <div class="shot-screen">
+                  <img src="assets/05-progress.png" alt="Progress screen with per-module completion ring, saved bookmarks, review queue, and chapter bars" width="1080" height="1920" loading="lazy">
+                </div>
+              </div>
+              <div class="shot-step">05 · Progress</div>
+              <h3>Chapter Mastery</h3>
+              <p>Monitor studied figures, bookmarked panels, review-later queues, and chapter progress on-device.</p>
+            </button>
+          </article>
+        </div>
+
+        <p class="gallery-hint">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+            <line x1="11" y1="8" x2="11" y2="14"></line>
+            <line x1="8" y1="11" x2="14" y2="11"></line>
+          </svg>
+          Click or tap any screenshot to open the full-size viewer (use Left / Right arrows or Esc to navigate).
+        </p>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         Join the Closed Test
+         ==================================================================== -->
+    <section id="join" class="section" aria-labelledby="join-heading" style="padding-top: 20px;">
+      <div class="container">
+        <div class="join-card">
+          <div class="join-grid">
+            <div>
+              <div class="join-eyebrow">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                  <path d="m9 12 2 2 4-4"></path>
+                </svg>
+                Officially on Google Play · Closed Testing · Public Release Soon
+              </div>
+              <h2 id="join-heading">Join the Android closed test.</h2>
+              <p class="join-lead">
+                <strong>Ocular Imaging Investigations</strong> is currently in closed testing on Google Play ahead of its public release. Ophthalmologists, residents, fellows, and medical trainees are welcome to join early, try the full offline library, and share feedback before launch.
+              </p>
+
+              <ol class="join-steps">
+                <li>
+                  <span class="step-num">1</span>
+                  <span><strong>Request a closed-test invite</strong> using the Google account email linked to Google Play on your Android phone or tablet.</span>
+                </li>
+                <li>
+                  <span class="step-num">2</span>
+                  <span><strong>Accept the official Google Play opt-in link</strong> once added to the closed testing track (no sideloaded APKs required).</span>
+                </li>
+                <li>
+                  <span class="step-num">3</span>
+                  <span><strong>Install &amp; study completely offline</strong> — zero ads, no separate app account, and seamless transition when public release goes live.</span>
+                </li>
+              </ol>
+            </div>
+
+            <div class="join-panel">
+              <div class="join-panel-head">
+                <img class="join-panel-icon" src="assets/app-icon-retina-tree-3d.png" alt="Ocular Imaging Investigations icon" width="48" height="48" loading="lazy">
+                <div>
+                  <h3>Closed Test Access Request</h3>
+                  <p>Android · Google Play Closed Track</p>
+                </div>
+              </div>
+
+              <form id="join-form" novalidate>
+                <div class="field">
+                  <label for="tester-role">Training Stage / Role</label>
+                  <select id="tester-role" name="role">
+                    <option value="Ophthalmology Resident / Trainee">Ophthalmology Resident / Trainee</option>
+                    <option value="Ophthalmology Fellow">Ophthalmology Fellow</option>
+                    <option value="Consultant / Attending Ophthalmologist">Consultant / Attending Ophthalmologist</option>
+                    <option value="Medical Student / Optometrist">Medical Student / Allied Eye Health</option>
+                  </select>
+                </div>
+
+                <div class="field">
+                  <label for="tester-email">Google Play Email Address</label>
+                  <input id="tester-email" name="email" type="email" autocomplete="email" placeholder="you@gmail.com" required>
+                </div>
+
+                <div class="join-submit-row">
+                  <button type="submit" class="btn btn--amber">Request Closed-Test Invite</button>
+                </div>
+
+                <div class="join-trust">
+                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
+                    <path d="m9 12 2 2 4-4"></path>
+                  </svg>
+                  <div>
+                    <p><strong>Distributed safely through Google Play</strong> — no APK downloads, no third-party installers. Currently in closed testing; public release soon.</p>
+                    <p class="join-trust-ar" dir="rtl" lang="ar">متاح رسمياً عبر <bdi dir="ltr">Google Play</bdi></p>
+                  </div>
+                </div>
+
+                <p class="join-note">
+                  Public Google Play release coming soon. This sample landing page runs statically without a backend — connect your Google Group, Formspree, or opt-in form endpoint when publishing.
+                </p>
+
+                <div id="join-feedback" class="join-feedback" role="status" aria-live="polite"></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ======================================================================
+       Footer
+       ====================================================================== -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <div class="footer-brand">
+          <img src="assets/app-icon-retina-tree-3d.png" alt="Ocular Imaging Investigations icon" width="34" height="34" loading="lazy">
+          <strong>Ocular Imaging Investigations</strong>
+        </div>
+        <p class="footer-disclaimer">
+          Independent offline educational reference for ophthalmologists and ophthalmology trainees. Intended solely for medical education and exam preparation — not a diagnostic tool or a substitute for clinical judgment.
+        </p>
+      </div>
+
+      <div class="footer-meta">
+        <span>Android · Closed Testing on Google Play · Public Release Soon</span>
+        <div class="footer-links">
+          <a href="#modules">7 Sections</a>
+          <a href="#features">Features</a>
+          <a href="#screenshots">Screenshots</a>
+          <a href="#join">Closed Test</a>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ======================================================================
+       Screenshot Lightbox Modal
+       ====================================================================== -->
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" aria-hidden="true">
+    <div class="lightbox-dialog">
+      <div class="lightbox-top">
+        <h3 id="lightbox-title" class="lightbox-title">Screenshot Preview</h3>
+        <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close screenshot viewer">&times;</button>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lightbox-img" src="assets/01-home.png" alt="">
+      </div>
+      <div class="lightbox-foot">
+        <p id="lightbox-caption" class="lightbox-caption"></p>
+        <div class="lightbox-nav">
+          <button type="button" id="lightbox-prev" aria-label="Previous screenshot">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
+          </button>
+          <button type="button" id="lightbox-next" aria-label="Next screenshot">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      /* 1. Mobile navigation drawer */
+      var menuToggle = document.querySelector(".menu-toggle");
+      var mobileNav = document.getElementById("mobile-nav");
+      if (menuToggle && mobileNav) {
+        menuToggle.addEventListener("click", function () {
+          var isOpen = mobileNav.classList.toggle("is-open");
+          menuToggle.setAttribute("aria-expanded", String(isOpen));
+        });
+        mobileNav.querySelectorAll("a").forEach(function (link) {
+          link.addEventListener("click", function () {
+            mobileNav.classList.remove("is-open");
+            menuToggle.setAttribute("aria-expanded", "false");
+          });
+        });
+      }
+
+      /* 2. Hero phone quick-screen switcher */
+      var heroImg = document.getElementById("hero-phone-img");
+      var heroCaption = document.getElementById("hero-screen-caption");
+      var heroBtns = document.querySelectorAll(".hero-switch-btn");
+      if (heroImg && heroBtns.length) {
+        heroBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            heroImg.src = btn.getAttribute("data-hero-src");
+            heroImg.alt = btn.getAttribute("data-hero-alt");
+            if (heroCaption) {
+              heroCaption.textContent = btn.getAttribute("data-hero-caption") || "";
+            }
+            heroBtns.forEach(function (other) {
+              other.setAttribute("aria-pressed", String(other === btn));
+            });
+          });
+        });
+      }
+
+      /* 3. Interactive Spot Diagnosis Locked <-> Revealed preview */
+      var spotImg = document.getElementById("spot-demo-img");
+      var spotBtn = document.getElementById("spot-toggle-btn");
+      var spotCaption = document.getElementById("spot-demo-caption");
+      if (spotImg && spotBtn && spotCaption) {
+        var isRevealed = false;
+        spotBtn.addEventListener("click", function () {
+          isRevealed = !isRevealed;
+          spotBtn.setAttribute("aria-pressed", String(isRevealed));
+          if (isRevealed) {
+            spotImg.src = "assets/03-atlas-revealed.png";
+            spotImg.alt = "Spot Diagnosis screen after revealing the diagnosis and panel findings";
+            spotBtn.querySelector("span").textContent = "Lock Diagnosis Again";
+            spotCaption.textContent = "Revealed state — compare each panel description, then tap Review or Got it.";
+          } else {
+            spotImg.src = "assets/02-atlas-locked.png";
+            spotImg.alt = "Spot Diagnosis screen showing clinical panel with diagnosis locked";
+            spotBtn.querySelector("span").textContent = "Reveal Diagnosis & Findings";
+            spotCaption.textContent = "Locked state — inspect each panel before revealing the answer.";
+          }
+        });
+      }
+
+      /* 4. Screenshot Gallery Lightbox */
+      var shots = [
+        {
+          src: "assets/01-home.png",
+          title: "01 · Home Dashboard",
+          caption: "Resume your last Retinal OCT chapter, jump into Clinical Atlas Spot Diagnosis, or browse all seven modules."
+        },
+        {
+          src: "assets/02-atlas-locked.png",
+          title: "02 · Spot Diagnosis (Locked)",
+          caption: "Inspect clinical panels B, C, and D while the diagnosis stays hidden until you choose to reveal."
+        },
+        {
+          src: "assets/03-atlas-revealed.png",
+          title: "03 · Spot Diagnosis (Revealed)",
+          caption: "Panel-by-panel diagnostic findings appear cleanly with one-tap Review, Got It, and Next Case controls."
+        },
+        {
+          src: "assets/04-oct-viewer.png",
+          title: "04 · Retinal OCT Viewer",
+          caption: "Swipeable OCT panels with pinch-to-zoom, diagnostic summary, Clinical Pearl card, and 4-step reading guide."
+        },
+        {
+          src: "assets/05-progress.png",
+          title: "05 · Progress & Chapter Mastery",
+          caption: "Track completion percentages by module, saved bookmarks, review-later queues, and chapter-level progress."
+        }
+      ];
+
+      var lightbox = document.getElementById("lightbox");
+      var lbImg = document.getElementById("lightbox-img");
+      var lbTitle = document.getElementById("lightbox-title");
+      var lbCaption = document.getElementById("lightbox-caption");
+      var lbClose = document.getElementById("lightbox-close");
+      var lbPrev = document.getElementById("lightbox-prev");
+      var lbNext = document.getElementById("lightbox-next");
+      var activeIndex = 0;
+      var lastTrigger = null;
+
+      function renderShot(index) {
+        activeIndex = (index + shots.length) % shots.length;
+        var item = shots[activeIndex];
+        lbImg.src = item.src;
+        lbImg.alt = item.title + " — " + item.caption;
+        lbTitle.textContent = item.title;
+        lbCaption.textContent = item.caption;
+      }
+
+      function openLightbox(index, trigger) {
+        lastTrigger = trigger || null;
+        renderShot(index);
+        lightbox.classList.add("is-open");
+        lightbox.setAttribute("aria-hidden", "false");
+        document.body.style.overflow = "hidden";
+        lbClose.focus();
+      }
+
+      function closeLightbox() {
+        lightbox.classList.remove("is-open");
+        lightbox.setAttribute("aria-hidden", "true");
+        document.body.style.overflow = "";
+        if (lastTrigger) {
+          lastTrigger.focus();
+        }
+      }
+
+      document.querySelectorAll(".shot-trigger").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          openLightbox(parseInt(btn.getAttribute("data-lightbox-index"), 10) || 0, btn);
+        });
+      });
+
+      if (lbClose && lbPrev && lbNext && lightbox) {
+        lbClose.addEventListener("click", closeLightbox);
+        lbPrev.addEventListener("click", function () { renderShot(activeIndex - 1); });
+        lbNext.addEventListener("click", function () { renderShot(activeIndex + 1); });
+        lightbox.addEventListener("click", function (event) {
+          if (event.target === lightbox) {
+            closeLightbox();
+          }
+        });
+        document.addEventListener("keydown", function (event) {
+          if (!lightbox.classList.contains("is-open")) return;
+          if (event.key === "Escape") closeLightbox();
+          if (event.key === "ArrowLeft") renderShot(activeIndex - 1);
+          if (event.key === "ArrowRight") renderShot(activeIndex + 1);
+        });
+      }
+
+      /* 5. Closed Test Preview Form (client-side only, no external submission) */
+      var joinForm = document.getElementById("join-form");
+      var joinFeedback = document.getElementById("join-feedback");
+      if (joinForm && joinFeedback) {
+        joinForm.addEventListener("submit", function (event) {
+          event.preventDefault();
+          var emailInput = document.getElementById("tester-email");
+          var roleSelect = document.getElementById("tester-role");
+          var email = (emailInput.value || "").trim();
+          var role = roleSelect.value;
+
+          if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
+            joinFeedback.textContent = "Please enter a valid Google Play email address to preview the closed-test confirmation.";
+            joinFeedback.classList.add("is-visible");
+            emailInput.focus();
+            return;
+          }
+
+          joinFeedback.textContent =
+            "Preview confirmation recorded locally for " + email + " (" + role + "). " +
+            "No data was transmitted — once published, connect this form to your Google Play closed-testing tester list or Google Group opt-in link.";
+          joinFeedback.classList.add("is-visible");
+          joinForm.reset();
+        });
+      }
+    })();
+  </script>
+</body>
+</html>
