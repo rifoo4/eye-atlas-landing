@@ -2395,6 +2395,11 @@
                   <input id="tester-email" name="email" type="email" autocomplete="email" placeholder="you@gmail.com" required>
                 </div>
 
+                <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
+                  <label for="tester-website">Website</label>
+                  <input id="tester-website" name="website" type="text" tabindex="-1" autocomplete="off">
+                </div>
+
                 <div class="join-submit-row">
                   <button type="submit" class="btn btn--amber">Request Closed-Test Invite</button>
                 </div>
@@ -2411,7 +2416,7 @@
                 </div>
 
                 <p class="join-note">
-                  Public Google Play release coming soon. Submitting opens your email app with a pre-filled request — just press send, and we will reply with the official Google Play opt-in link once you are added.
+                  Public Google Play release coming soon. Submitting saves your request directly — we will email you the official Google Play opt-in link once you are added.
                 </p>
 
                 <div id="join-feedback" class="join-feedback" role="status" aria-live="polite"></div>
@@ -2627,7 +2632,7 @@
         });
       }
 
-      /* 5. Closed Test Request Form (opens a pre-filled email to the team) */
+      /* 5. Closed Test Request Form (saves the request via Google Sheets) */
       var joinForm = document.getElementById("join-form");
       var joinFeedback = document.getElementById("join-feedback");
       if (joinForm && joinFeedback) {
@@ -2635,6 +2640,8 @@
           event.preventDefault();
           var emailInput = document.getElementById("tester-email");
           var roleSelect = document.getElementById("tester-role");
+          var websiteInput = document.getElementById("tester-website");
+          var submitButton = joinForm.querySelector('button[type="submit"]');
           var email = (emailInput.value || "").trim();
           var role = roleSelect.value;
 
@@ -2645,18 +2652,35 @@
             return;
           }
 
-          var subject = "Closed test request — Ocular Imaging Investigations";
-          var body =
-            "Hello,\n\nI would like to join the closed test of Ocular Imaging Investigations on Google Play.\n\n" +
-            "Google Play email: " + email + "\n" +
-            "Training stage / role: " + role + "\n\nThank you.";
-          joinFeedback.textContent =
-            "Your email app should open with the request ready — press send to complete it. " +
-            "We will reply with the official Google Play opt-in link once you are added.";
+          if (submitButton) {
+            submitButton.disabled = true;
+          }
+          joinFeedback.textContent = "Sending your request...";
           joinFeedback.classList.add("is-visible");
-          window.location.href =
-            "mailto:rifo@muse.ai?subject=" + encodeURIComponent(subject) +
-            "&body=" + encodeURIComponent(body);
+
+          fetch("https://script.google.com/macros/s/AKfycbzOnZHFXYvVf15gvl21hUj4PoawTX8ixvSNjdUoP0V-HBfX5F6YMy_eIDJD8xLfbDO_nQ/exec", {
+            method: "POST",
+            headers: { "Content-Type": "text/plain;charset=utf-8" },
+            body: JSON.stringify({
+              email: email,
+              role: role,
+              website: websiteInput ? websiteInput.value : ""
+            })
+          }).then(function () {
+            joinFeedback.textContent =
+              "Thank you — your request has been saved. " +
+              "We will email you the official Google Play opt-in link once you are added.";
+            joinFeedback.classList.add("is-visible");
+            joinForm.reset();
+          }).catch(function () {
+            joinFeedback.textContent =
+              "Something went wrong and your request was not saved. Please try again.";
+            joinFeedback.classList.add("is-visible");
+          }).finally(function () {
+            if (submitButton) {
+              submitButton.disabled = false;
+            }
+          });
         });
       }
     })();
