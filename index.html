@@ -2402,7 +2402,7 @@
                 </div>
 
                 <p class="join-note">
-                  Public Google Play release coming soon. This sample landing page runs statically without a backend — connect your Google Group, Formspree, or opt-in form endpoint when publishing.
+                  Public Google Play release coming soon. Submitting opens your email app with a pre-filled request — just press send, and we will reply with the official Google Play opt-in link once you are added.
                 </p>
 
                 <div id="join-feedback" class="join-feedback" role="status" aria-live="polite"></div>
@@ -2618,7 +2618,7 @@
         });
       }
 
-      /* 5. Closed Test Preview Form (client-side only, no external submission) */
+      /* 5. Closed Test Request Form (opens a pre-filled email to the team) */
       var joinForm = document.getElementById("join-form");
       var joinFeedback = document.getElementById("join-feedback");
       if (joinForm && joinFeedback) {
@@ -2630,17 +2630,24 @@
           var role = roleSelect.value;
 
           if (!email || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-            joinFeedback.textContent = "Please enter a valid Google Play email address to preview the closed-test confirmation.";
+            joinFeedback.textContent = "Please enter a valid Google Play email address.";
             joinFeedback.classList.add("is-visible");
             emailInput.focus();
             return;
           }
 
+          var subject = "Closed test request — Ocular Imaging Investigations";
+          var body =
+            "Hello,\n\nI would like to join the closed test of Ocular Imaging Investigations on Google Play.\n\n" +
+            "Google Play email: " + email + "\n" +
+            "Training stage / role: " + role + "\n\nThank you.";
           joinFeedback.textContent =
-            "Preview confirmation recorded locally for " + email + " (" + role + "). " +
-            "No data was transmitted — once published, connect this form to your Google Play closed-testing tester list or Google Group opt-in link.";
+            "Your email app should open with the request ready — press send to complete it. " +
+            "We will reply with the official Google Play opt-in link once you are added.";
           joinFeedback.classList.add("is-visible");
-          joinForm.reset();
+          window.location.href =
+            "mailto:rifo@muse.ai?subject=" + encodeURIComponent(subject) +
+            "&body=" + encodeURIComponent(body);
         });
       }
     })();
