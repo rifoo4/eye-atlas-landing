@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Ocular Imaging Investigations — Offline Android Study Atlas for Ophthalmology</title>
-  <meta name="description" content="A completely offline Android study companion for ophthalmologists and ophthalmology trainees: Eye Atlas (592 cases, 1,551 images), Ultrasound, Orbital CT/MRI, Retinal OCT, Visual Field, 95 OSCE cases, and 75 Viva stations. Currently in closed testing on Google Play.">
+  <title>Ocular Imaging Investigations — Offline Ophthalmology Atlas for Android</title>
+  <meta name="description" content="Offline Android ophthalmology atlas and exam bank: Eye Atlas (592 cases, 1,551 images, 18 chapters), Ultrasound (279 figures), Orbital CT/MRI (109 figures), Retinal OCT (287 figures), Visual Field (44 figures), 95 OSCE cases, and 75 Viva stations. Closed testing on Google Play.">
   <meta property="og:type" content="website">
   <meta property="og:url" content="https://rifoo4.github.io/eye-atlas-landing/">
   <meta property="og:title" content="Ocular Imaging Investigations — تطبيق دراسة تصوير العين دون إنترنت">
@@ -16,72 +16,98 @@
   <meta name="twitter:image" content="https://rifoo4.github.io/eye-atlas-landing/assets/app-icon-retina-tree-3d.png">
   <meta name="theme-color" content="#FBF7F0">
   <link rel="icon" type="image/png" href="assets/app-icon-retina-tree-3d.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap" rel="stylesheet">
   <style>
-    /* ==========================================================================
-       Warm Editorial Design Tokens — matched to Ocular Imaging Investigations UI
-       ========================================================================== */
-    :root {
-      --bg-cream: #FBF7F0;
-      --bg-sand: #F3ECE0;
-      --bg-sand-deep: #E8DDD0;
-      --surface: #FFFDFA;
-      --surface-warm: #FAF4EA;
-
-      --ink: #221913;
-      --ink-soft: #4F443B;
-      --ink-muted: #76695D;
-
-      --border: #E5D9C8;
-      --border-strong: #D3C1AA;
-
-      --terracotta: #B65128;
-      --terracotta-dark: #933D1B;
-      --terracotta-soft: #F7E7DF;
-
-      --amber: #9C6A17;
-      --amber-light: #C68D28;
-      --amber-soft: #F7EEE0;
-
-      --teal: #15665A;
-      --teal-dark: #0F4F46;
-      --teal-soft: #E8F4F1;
-
-      --slate: #2B6782;
-      --slate-soft: #E9F2F6;
-
-      --plum: #6A498A;
-      --plum-soft: #F2ECF7;
-
-      --sage: #2D7349;
-      --sage-soft: #E9F4EC;
-
-      --berry: #8C3C64;
-      --berry-soft: #F7EBF1;
-
-      --espresso: #201610;
-      --espresso-soft: #2E2119;
-
-      --font-serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, "Noto Serif", Georgia, "Liberation Serif", "DejaVu Serif", serif;
-      --font-sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", Roboto, "Helvetica Neue", Arial, sans-serif;
-      --font-arabic: "Noto Naskh Arabic", "Geeza Pro", "Segoe UI", Tahoma, "Noto Sans Arabic", Arial, sans-serif;
-
-      --radius-sm: 10px;
-      --radius-md: 16px;
-      --radius-lg: 24px;
-      --radius-xl: 32px;
-
-      --shadow-xs: 0 1px 2px rgba(34, 25, 19, 0.05);
-      --shadow-sm: 0 4px 16px rgba(34, 25, 19, 0.06), 0 1px 3px rgba(34, 25, 19, 0.04);
-      --shadow-md: 0 14px 36px rgba(34, 25, 19, 0.09), 0 3px 10px rgba(34, 25, 19, 0.05);
-      --shadow-phone: 0 24px 60px rgba(32, 22, 16, 0.22), 0 6px 18px rgba(32, 22, 16, 0.12);
-
-      --container: 1140px;
-      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+    /* Local fallback copy of IBM Plex Sans Arabic for zero-tofu offline/preview rendering */
+    @font-face {
+      font-family: "IBM Plex Sans Arabic Local";
+      font-style: normal;
+      font-weight: 400;
+      font-display: swap;
+      src: url("assets/fonts/IBMPlexSansArabic-Regular.ttf") format("truetype");
+    }
+    @font-face {
+      font-family: "IBM Plex Sans Arabic Local";
+      font-style: normal;
+      font-weight: 600;
+      font-display: swap;
+      src: url("assets/fonts/IBMPlexSansArabic-SemiBold.ttf") format("truetype");
+    }
+    @font-face {
+      font-family: "IBM Plex Sans Arabic Local";
+      font-style: normal;
+      font-weight: 700;
+      font-display: swap;
+      src: url("assets/fonts/IBMPlexSansArabic-Bold.ttf") format("truetype");
     }
 
     /* ==========================================================================
-       Reset & Base Typography
+       Warm Editorial Print Atlas Tokens
        ========================================================================== */
+    :root {
+      --paper: #FBF7F0;
+      --paper-sand: #F2EADE;
+      --paper-card: #FFFDFA;
+      --paper-warm: #F8F2E7;
+
+      --ink: #201610;
+      --ink-body: #4A3E35;
+      --ink-muted: #76685C;
+
+      --rule: #E3D6C3;
+      --rule-strong: #CEBFA9;
+
+      --terracotta: #B65128;
+      --terracotta-deep: #8F3A18;
+      --terracotta-tint: #F7E8E0;
+
+      --amber: #9B6916;
+      --amber-bright: #D69B33;
+      --amber-tint: #F8EFE0;
+
+      --teal: #15665A;
+      --teal-deep: #0E4D44;
+      --teal-tint: #E7F3F0;
+
+      --slate: #2B6782;
+      --slate-tint: #E8F1F6;
+
+      --plum: #6A498A;
+      --plum-tint: #F2ECF7;
+
+      --sage: #2D7349;
+      --sage-tint: #E8F4EC;
+
+      --berry: #8C3C64;
+      --berry-tint: #F7EBF1;
+
+      --espresso: #1E140E;
+      --espresso-panel: #2A1D15;
+
+      --serif: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Palatino, "Noto Serif", Georgia, "Liberation Serif", serif;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", "Noto Sans", "Liberation Sans", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --arabic: "IBM Plex Sans Arabic", "IBM Plex Sans Arabic Local", "Noto Kufi Arabic", "Noto Sans Arabic", "Noto Sans", system-ui, sans-serif;
+
+      --shadow-card:
+        0 20px 42px -14px rgba(32, 22, 16, 0.16),
+        0 6px 16px -4px rgba(32, 22, 16, 0.08),
+        0 1px 2px rgba(32, 22, 16, 0.06);
+      --shadow-card-hover:
+        0 32px 64px -16px rgba(32, 22, 16, 0.24),
+        0 12px 24px -6px rgba(182, 81, 40, 0.12);
+      --shadow-phone:
+        0 28px 54px -12px rgba(24, 15, 10, 0.34),
+        0 8px 18px -4px rgba(24, 15, 10, 0.18);
+      --shadow-espresso:
+        0 28px 60px -16px rgba(20, 12, 7, 0.42),
+        0 8px 20px -6px rgba(20, 12, 7, 0.22);
+
+      --ease: cubic-bezier(0.22, 1, 0.36, 1);
+      --container: 1180px;
+    }
+
     *, *::before, *::after {
       box-sizing: border-box;
     }
@@ -93,16 +119,19 @@
 
     body {
       margin: 0;
-      font-family: var(--font-sans);
-      font-size: 16px;
-      line-height: 1.65;
-      color: var(--ink-soft);
-      background-color: var(--bg-cream);
+      font-family: var(--sans);
+      font-size: 15.5px;
+      line-height: 1.55;
+      color: var(--ink-body);
+      background-color: var(--paper);
       background-image:
-        radial-gradient(circle at 12% 0%, rgba(198, 141, 40, 0.08), transparent 36%),
-        radial-gradient(circle at 88% 8%, rgba(182, 81, 40, 0.07), transparent 34%);
-      text-rendering: optimizeLegibility;
+        radial-gradient(rgba(155, 105, 22, 0.08) 1px, transparent 1px),
+        radial-gradient(circle at 86% 6%, rgba(182, 81, 40, 0.08), transparent 34%),
+        radial-gradient(circle at 12% 38%, rgba(155, 105, 22, 0.06), transparent 32%);
+      background-size: 26px 26px, 100% 100%, 100% 100%;
+      overflow-x: hidden;
       -webkit-font-smoothing: antialiased;
+      text-rendering: optimizeLegibility;
     }
 
     img {
@@ -124,11 +153,11 @@
 
     h1, h2, h3, h4 {
       margin: 0;
-      font-family: var(--font-serif);
+      font-family: var(--serif);
       color: var(--ink);
       font-weight: 700;
       letter-spacing: -0.02em;
-      line-height: 1.16;
+      line-height: 1.1;
     }
 
     p {
@@ -141,1101 +170,855 @@
       border-radius: 6px;
     }
 
-    .skip-link {
-      position: absolute;
-      left: -9999px;
-      top: 12px;
-      background: var(--espresso);
-      color: var(--bg-cream);
-      padding: 10px 16px;
-      border-radius: 999px;
-      font-weight: 600;
-      z-index: 1000;
-    }
-
-    .skip-link:focus {
-      left: 16px;
-    }
-
-    .container {
+    .wrap {
       width: 100%;
       max-width: var(--container);
       margin: 0 auto;
-      padding: 0 20px;
-    }
-
-    .section {
-      padding: 68px 0;
-    }
-
-    .section--sand {
-      background-color: var(--bg-sand);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .eyebrow {
-      display: inline-flex;
-      align-items: center;
-      gap: 8px;
-      font-family: var(--font-sans);
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
-      text-transform: uppercase;
-      color: var(--terracotta);
-      margin-bottom: 14px;
-    }
-
-    .eyebrow::before {
-      content: "";
-      width: 18px;
-      height: 1.5px;
-      background: currentColor;
-      border-radius: 2px;
-    }
-
-    .section-head {
-      max-width: 680px;
-      margin-bottom: 40px;
-    }
-
-    .section-head h2 {
-      font-size: clamp(28px, 4.2vw, 40px);
-      margin-bottom: 14px;
-    }
-
-    .section-head p {
-      font-size: 17px;
-      color: var(--ink-soft);
-      line-height: 1.7;
+      padding: 0 18px;
     }
 
     /* ==========================================================================
-       Buttons
+       Masthead
        ========================================================================== */
-    .btn {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      gap: 10px;
-      padding: 13px 24px;
-      border-radius: 999px;
-      font-size: 15px;
-      font-weight: 600;
-      line-height: 1.2;
-      border: 1.5px solid transparent;
-      transition: transform 0.18s var(--ease), background-color 0.18s var(--ease), border-color 0.18s var(--ease), box-shadow 0.18s var(--ease);
-      white-space: nowrap;
-    }
-
-    .btn:active {
-      transform: translateY(1px);
-    }
-
-    .btn--primary {
-      background: var(--terracotta);
-      color: #FFFDF9;
-      box-shadow: 0 6px 18px rgba(182, 81, 40, 0.26);
-    }
-
-    .btn--primary:hover {
-      background: var(--terracotta-dark);
-      transform: translateY(-1px);
-      box-shadow: 0 10px 24px rgba(147, 61, 27, 0.30);
-    }
-
-    .btn--secondary {
-      background: var(--surface);
-      color: var(--ink);
-      border-color: var(--border-strong);
-      box-shadow: var(--shadow-xs);
-    }
-
-    .btn--secondary:hover {
-      background: var(--surface-warm);
-      border-color: var(--terracotta);
-      color: var(--terracotta-dark);
-    }
-
-    .btn--teal {
-      background: var(--teal);
-      color: #FFFFFF;
-      box-shadow: 0 6px 16px rgba(21, 102, 90, 0.22);
-    }
-
-    .btn--teal:hover {
-      background: var(--teal-dark);
-      transform: translateY(-1px);
-    }
-
-    .btn--amber {
-      background: #E2A842;
-      color: var(--espresso);
-      font-weight: 700;
-      box-shadow: 0 8px 24px rgba(226, 168, 66, 0.28);
-    }
-
-    .btn--amber:hover {
-      background: #ECB757;
-      transform: translateY(-1px);
-    }
-
-    .btn--sm {
-      padding: 9px 18px;
-      font-size: 14px;
-    }
-
-    /* ==========================================================================
-       Header / Navigation
-       ========================================================================== */
-    .site-header {
+    .masthead {
       position: sticky;
       top: 0;
-      z-index: 90;
+      z-index: 80;
       background: rgba(251, 247, 240, 0.92);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
+      border-bottom: 1px solid var(--rule);
     }
 
-    .header-inner {
+    .masthead-inner {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
-      min-height: 68px;
+      gap: 12px;
+      min-height: 60px;
     }
 
     .brand {
       display: inline-flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       min-width: 0;
     }
 
-    .brand-icon {
-      width: 38px;
-      height: 38px;
-      border-radius: 10px;
-      object-fit: cover;
+    .brand img {
+      width: 34px;
+      height: 34px;
+      border-radius: 9px;
       flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(32, 22, 16, 0.2), inset 0 0 0 1px rgba(255, 255, 255, 0.14);
+      box-shadow: 0 3px 10px rgba(32, 22, 16, 0.24);
     }
 
-    .brand-text {
-      display: flex;
-      flex-direction: column;
-      min-width: 0;
-    }
-
-    .brand-name {
-      font-family: var(--font-serif);
-      font-size: 17px;
+    .brand-title {
+      font-family: var(--serif);
+      font-size: 16px;
       font-weight: 700;
       color: var(--ink);
-      line-height: 1.15;
-      letter-spacing: -0.01em;
-    }
-
-    .brand-sub {
-      font-size: 11px;
-      font-weight: 600;
-      color: var(--amber);
-      letter-spacing: 0.06em;
-      text-transform: uppercase;
-    }
-
-    .nav-desktop {
-      display: none;
-      align-items: center;
-      gap: 28px;
-    }
-
-    .nav-desktop a {
-      font-size: 14px;
-      font-weight: 500;
-      color: var(--ink-soft);
-      transition: color 0.16s ease;
-    }
-
-    .nav-desktop a:hover {
-      color: var(--terracotta);
-    }
-
-    .header-actions {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-
-    .nav-cta-desktop {
-      display: none;
-    }
-
-    .menu-toggle {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      width: 40px;
-      height: 40px;
-      border-radius: 10px;
-      border: 1px solid var(--border);
-      background: var(--surface);
-      color: var(--ink);
-    }
-
-    .nav-mobile {
-      display: none;
-      border-top: 1px solid var(--border);
-      background: var(--bg-cream);
-      padding: 16px 20px 22px;
-    }
-
-    .nav-mobile.is-open {
-      display: block;
-    }
-
-    .nav-mobile-links {
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      margin-bottom: 16px;
-    }
-
-    .nav-mobile-links a {
-      padding: 10px 12px;
-      border-radius: 10px;
-      font-size: 15px;
-      font-weight: 500;
-      color: var(--ink);
-    }
-
-    .nav-mobile-links a:hover {
-      background: var(--bg-sand);
-    }
-
-    /* ==========================================================================
-       Hero Section
-       ========================================================================== */
-    .hero {
-      padding: 40px 0 64px;
-      position: relative;
+      line-height: 1.1;
+      white-space: nowrap;
       overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .hero-grid {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 44px;
-      align-items: center;
-    }
-
-    .trust-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 9px;
-      padding: 7px 15px 7px 11px;
-      border-radius: 999px;
-      background: var(--teal-soft);
-      border: 1px solid rgba(21, 102, 90, 0.28);
-      font-size: 13px;
-      font-weight: 500;
-      line-height: 1.35;
-      color: var(--teal-dark);
-      margin-bottom: 20px;
-      box-shadow: var(--shadow-xs);
-    }
-
-    .trust-badge strong {
+    .brand-meta {
+      display: block;
+      font-family: var(--sans);
+      font-size: 10.5px;
       font-weight: 700;
-      color: var(--teal-dark);
-    }
-
-    .trust-badge svg {
-      color: var(--teal);
-      flex-shrink: 0;
-    }
-
-    .hero-identity {
-      display: flex;
-      align-items: center;
-      gap: 18px;
-      margin-bottom: 20px;
-    }
-
-    .hero-app-icon {
-      width: 72px;
-      height: 72px;
-      border-radius: 18px;
-      object-fit: cover;
-      flex-shrink: 0;
-      box-shadow:
-        0 12px 26px rgba(32, 22, 16, 0.24),
-        0 2px 6px rgba(182, 81, 40, 0.18),
-        inset 0 0 0 1px rgba(235, 190, 118, 0.35);
-    }
-
-    .hero-kicker {
-      font-size: 12px;
-      font-weight: 700;
-      letter-spacing: 0.12em;
+      letter-spacing: 0.09em;
       text-transform: uppercase;
-      color: var(--terracotta);
-      margin-bottom: 4px;
-    }
-
-    .hero-platform {
-      font-size: 14px;
-      color: var(--ink-muted);
-    }
-
-    .hero h1 {
-      font-size: clamp(34px, 6vw, 54px);
-      line-height: 1.09;
-      margin-bottom: 16px;
-      max-width: 16ch;
-    }
-
-    .hero-arabic {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      max-width: 540px;
-      margin: 0 0 20px;
-      padding: 11px 16px 12px 18px;
-      direction: rtl;
-      text-align: right;
-      font-family: var(--font-arabic);
-      font-size: clamp(16.5px, 2.1vw, 19px);
-      font-weight: 600;
-      line-height: 1.75;
-      color: var(--terracotta-dark);
-      background: linear-gradient(270deg, rgba(247, 231, 223, 0.56) 0%, rgba(255, 253, 250, 0.72) 100%);
-      border: 1px solid rgba(182, 81, 40, 0.2);
-      border-inline-start: 3px solid var(--terracotta);
-      border-radius: 12px 4px 4px 12px;
-      box-shadow: var(--shadow-xs);
-    }
-
-    .hero-arabic-diamond {
-      flex-shrink: 0;
-      width: 6px;
-      height: 6px;
-      margin-top: 0.72em;
-      background: var(--amber-light);
-      border-radius: 1px;
-      transform: rotate(45deg);
-    }
-
-    .hero-lead {
-      font-size: clamp(16.5px, 2vw, 18.5px);
-      line-height: 1.7;
-      color: var(--ink-soft);
-      max-width: 540px;
-      margin-bottom: 26px;
-    }
-
-    .hero-actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 12px;
-      margin-bottom: 14px;
-    }
-
-    .hero-trust-note {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      max-width: 540px;
-      margin-bottom: 20px;
-      padding: 10px 14px;
-      border-radius: var(--radius-sm);
-      background: rgba(232, 244, 241, 0.65);
-      border: 1px solid rgba(21, 102, 90, 0.2);
-      font-size: 13px;
-      line-height: 1.5;
-      color: var(--ink-soft);
-    }
-
-    .hero-trust-note svg {
-      color: var(--teal);
-      flex-shrink: 0;
+      color: var(--amber);
       margin-top: 2px;
     }
 
-    .hero-trust-note strong {
-      color: var(--teal-dark);
-      font-weight: 700;
-    }
-
-    .hero-trust-ar {
-      display: block;
-      margin-top: 4px;
-      direction: rtl;
-      text-align: right;
-      font-family: var(--font-arabic);
+    .masthead-links {
+      display: none;
+      align-items: center;
+      gap: 24px;
       font-size: 13.5px;
       font-weight: 600;
-      line-height: 1.6;
-      color: var(--teal-dark);
+      color: var(--ink-muted);
     }
 
-    .hero-facts {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px 20px;
-      padding-top: 22px;
-      border-top: 1px solid var(--border);
+    .masthead-links a:hover {
+      color: var(--terracotta);
     }
 
-    .hero-fact {
+    .masthead-cta {
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      font-size: 13.5px;
-      font-weight: 500;
-      color: var(--ink-soft);
-    }
-
-    .hero-fact svg {
-      color: var(--amber);
-      flex-shrink: 0;
-    }
-
-    /* Hero Device Showcase */
-    .hero-visual {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      position: relative;
-    }
-
-    .hero-visual-stage {
-      position: relative;
-      display: flex;
-      justify-content: center;
-      align-items: center;
-      padding: 16px 0 10px;
-      width: 100%;
-    }
-
-    .hero-halo {
-      position: absolute;
-      width: 320px;
-      height: 320px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(198, 141, 40, 0.22) 0%, rgba(182, 81, 40, 0.10) 48%, transparent 74%);
-      pointer-events: none;
-      z-index: 0;
-    }
-
-    .phone-frame {
-      position: relative;
-      z-index: 1;
-      width: min(296px, 82vw);
-      padding: 10px;
-      border-radius: 36px;
-      background: linear-gradient(155deg, #33251D 0%, #1D140F 100%);
-      box-shadow: var(--shadow-phone), inset 0 0 0 1px rgba(255, 240, 220, 0.14);
-    }
-
-    .phone-screen {
-      border-radius: 26px;
-      overflow: hidden;
-      background: var(--bg-cream);
-      aspect-ratio: 9 / 16;
-      position: relative;
-    }
-
-    .phone-screen img {
-      width: 100%;
-      height: 100%;
-      object-fit: cover;
-      object-position: top center;
-    }
-
-    .hero-screen-caption {
-      margin-top: 10px;
+      padding: 9px 15px;
+      border-radius: 999px;
+      background: var(--terracotta);
+      color: #FFFDF9;
       font-size: 13px;
-      color: var(--ink-muted);
+      font-weight: 700;
+      white-space: nowrap;
+      box-shadow: 0 5px 14px rgba(182, 81, 40, 0.28);
+      transition: transform 0.18s var(--ease), background-color 0.18s var(--ease);
+    }
+
+    .masthead-cta:hover {
+      background: var(--terracotta-deep);
+      transform: translateY(-1px);
+    }
+
+    [lang="ar"], [dir="rtl"] {
+      font-family: var(--arabic);
+    }
+
+    [lang="ar"] bdi, [dir="rtl"] bdi {
+      font-family: var(--arabic);
+      unicode-bidi: isolate;
+    }
+
+    /* ==========================================================================
+       Spread 1: Compact Editorial Cover + Hero 3D Auto-Shuffle Card Deck
+       ========================================================================== */
+    .cover {
+      padding: 14px 0 12px;
+      position: relative;
+      overflow-x: clip;
+    }
+
+    .cover-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 14px;
+      align-items: center;
+    }
+
+    /* Mobile-first: keep headline crisp & compact above, make card deck the hero */
+    .cover-copy {
+      display: contents;
+    }
+
+    .cover-head {
+      order: 1;
       text-align: center;
-      min-height: 20px;
     }
 
-    .hero-switcher {
-      margin-top: 18px;
-      display: inline-flex;
-      gap: 6px;
-      padding: 5px;
-      border-radius: 999px;
-      background: var(--bg-sand);
-      border: 1px solid var(--border);
-      z-index: 2;
-    }
-
-    .hero-switch-btn {
-      border: none;
-      background: transparent;
-      padding: 7px 14px;
-      border-radius: 999px;
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink-muted);
-      transition: background-color 0.16s ease, color 0.16s ease, box-shadow 0.16s ease;
-    }
-
-    .hero-switch-btn[aria-pressed="true"] {
-      background: var(--surface);
-      color: var(--ink);
-      box-shadow: var(--shadow-xs);
-    }
-
-    /* ==========================================================================
-       Intro & Editorial Metrics Ledger
-       ========================================================================== */
-    .intro-band {
-      padding: 52px 0;
-      background: var(--surface);
-      border-top: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .intro-layout {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 32px;
-      align-items: start;
-    }
-
-    .intro-copy h2 {
-      font-size: clamp(24px, 3.6vw, 32px);
-      margin-bottom: 14px;
-    }
-
-    .intro-copy p {
-      font-size: 16.5px;
-      line-height: 1.75;
-      color: var(--ink-soft);
-      max-width: 60ch;
-    }
-
-    .intro-copy p + p {
-      margin-top: 12px;
-    }
-
-    .metrics-ledger {
-      display: grid;
-      grid-template-columns: repeat(2, 1fr);
-      gap: 1px;
-      background: var(--border);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      overflow: hidden;
-    }
-
-    .metric-cell {
-      background: var(--bg-cream);
-      padding: 16px 14px;
-    }
-
-    .metric-value {
-      font-family: var(--font-serif);
-      font-size: clamp(28px, 4vw, 34px);
-      font-weight: 700;
-      color: var(--ink);
-      line-height: 1.1;
-      margin-bottom: 4px;
-    }
-
-    .metric-value--accent {
-      color: var(--terracotta);
-    }
-
-    .metric-label {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink-soft);
-      line-height: 1.35;
-    }
-
-    .metric-sub {
-      font-size: 12px;
-      color: var(--ink-muted);
-      margin-top: 2px;
-    }
-
-    /* ==========================================================================
-       Seven Section Cards
-       ========================================================================== */
-    .group-label {
-      display: flex;
-      align-items: baseline;
-      justify-content: space-between;
-      gap: 12px;
-      padding-bottom: 10px;
-      margin: 34px 0 18px;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .group-label:first-of-type {
-      margin-top: 0;
-    }
-
-    .group-label h3 {
-      font-size: 20px;
-      color: var(--ink);
-    }
-
-    .group-label span {
-      font-size: 13px;
-      font-weight: 600;
-      color: var(--ink-muted);
-    }
-
-    .module-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-      box-shadow: var(--shadow-xs);
+    .stage-3d-wrap {
+      order: 2;
+      perspective: 1500px;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
-      transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), border-color 0.2s var(--ease);
-    }
-
-    .module-card:hover {
-      transform: translateY(-2px);
-      box-shadow: var(--shadow-sm);
-      border-color: var(--border-strong);
-    }
-
-    /* Featured Eye Atlas card */
-    .module-card--featured {
-      background: linear-gradient(135deg, #F0F8F6 0%, #FFFDFA 62%);
-      border-color: rgba(21, 102, 90, 0.24);
-      padding: 28px;
-    }
-
-    .featured-inner {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
       align-items: center;
+      padding: 4px 0 4px;
     }
 
-    .module-top {
+    .cover-compact-foot {
+      order: 3;
       display: flex;
+      flex-direction: column;
       align-items: center;
-      justify-content: space-between;
-      gap: 12px;
-      margin-bottom: 16px;
+      gap: 9px;
     }
 
-    .module-icon {
-      width: 44px;
-      height: 44px;
-      border-radius: 12px;
+    .folio-kicker {
       display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-    }
-
-    .module-index {
-      font-family: var(--font-serif);
-      font-size: 13px;
-      font-weight: 700;
-      letter-spacing: 0.06em;
-      color: var(--ink-muted);
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--bg-sand);
-    }
-
-    .module-card h4 {
-      font-size: 22px;
-      margin-bottom: 8px;
-    }
-
-    .module-card--featured h4 {
-      font-size: clamp(24px, 3vw, 30px);
-    }
-
-    .module-desc {
-      font-size: 14.5px;
-      line-height: 1.65;
-      color: var(--ink-soft);
-      margin-bottom: 18px;
-    }
-
-    .stat-chips {
-      display: flex;
       flex-wrap: wrap;
-      gap: 8px;
-    }
-
-    .stat-chip {
-      display: inline-flex;
-      align-items: baseline;
-      gap: 5px;
-      padding: 6px 12px;
-      border-radius: 999px;
-      font-size: 13px;
-      background: var(--bg-cream);
-      border: 1px solid var(--border);
-      color: var(--ink-soft);
-    }
-
-    .stat-chip strong {
-      font-weight: 700;
-      color: var(--ink);
-    }
-
-    .featured-stats {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 10px;
-      padding: 16px;
-      border-radius: var(--radius-md);
-      background: rgba(255, 253, 250, 0.9);
-      border: 1px solid rgba(21, 102, 90, 0.16);
-    }
-
-    .featured-stat {
-      text-align: center;
-      padding: 6px 4px;
-    }
-
-    .featured-stat strong {
-      display: block;
-      font-family: var(--font-serif);
-      font-size: clamp(22px, 3vw, 28px);
-      color: var(--teal);
-      line-height: 1.1;
-    }
-
-    .featured-stat span {
-      display: block;
-      font-size: 12px;
-      font-weight: 600;
-      color: var(--ink-muted);
-      margin-top: 4px;
-    }
-
-    .modules-grid-4,
-    .modules-grid-2 {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-
-    /* Subtle accent treatments matching the real Android app */
-    .icon--teal { background: var(--teal-soft); color: var(--teal); }
-    .icon--terracotta { background: var(--terracotta-soft); color: var(--terracotta); }
-    .icon--slate { background: var(--slate-soft); color: var(--slate); }
-    .icon--amber { background: var(--amber-soft); color: var(--amber); }
-    .icon--plum { background: var(--plum-soft); color: var(--plum); }
-    .icon--sage { background: var(--sage-soft); color: var(--sage); }
-    .icon--berry { background: var(--berry-soft); color: var(--berry); }
-
-    .module-card--osce {
-      background: linear-gradient(145deg, #F1F8F3 0%, #FFFDFA 65%);
-      border-color: rgba(45, 115, 73, 0.22);
-    }
-
-    .module-card--viva {
-      background: linear-gradient(145deg, #FAF1F5 0%, #FFFDFA 65%);
-      border-color: rgba(140, 60, 100, 0.22);
-    }
-
-    .module-bar {
-      height: 3px;
-      border-radius: 3px;
-      background: var(--bg-sand-deep);
-      margin-top: 18px;
-      overflow: hidden;
-    }
-
-    .module-bar > span {
-      display: block;
-      height: 100%;
-      border-radius: 3px;
-    }
-
-    /* ==========================================================================
-       Features + Interactive Spot Diagnosis Reveal Demo
-       ========================================================================== */
-    .features-layout {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 36px;
-      align-items: start;
-    }
-
-    .feature-list {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 16px;
-    }
-
-    .feature-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-md);
-      padding: 20px 22px;
-      display: flex;
-      gap: 16px;
-      align-items: flex-start;
-      box-shadow: var(--shadow-xs);
-    }
-
-    .feature-icon {
-      width: 40px;
-      height: 40px;
-      border-radius: 11px;
-      background: var(--amber-soft);
-      color: var(--terracotta);
-      display: inline-flex;
       align-items: center;
       justify-content: center;
-      flex-shrink: 0;
-      margin-top: 2px;
-    }
-
-    .feature-card h3 {
-      font-size: 18px;
-      margin-bottom: 5px;
-    }
-
-    .feature-card p {
-      font-size: 14.5px;
-      line-height: 1.6;
-      color: var(--ink-soft);
-    }
-
-    /* Spot Diagnosis interactive card */
-    .spot-demo {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-xl);
-      padding: 24px;
-      box-shadow: var(--shadow-sm);
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      text-align: center;
-    }
-
-    .spot-demo-badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 5px 12px;
-      border-radius: 999px;
-      background: var(--teal-soft);
-      color: var(--teal);
-      font-size: 12px;
+      gap: 7px;
+      font-size: 10.5px;
       font-weight: 700;
-      letter-spacing: 0.06em;
+      letter-spacing: 0.11em;
       text-transform: uppercase;
-      margin-bottom: 10px;
-    }
-
-    .spot-demo h3 {
-      font-size: 22px;
+      color: var(--terracotta);
       margin-bottom: 6px;
     }
 
-    .spot-demo-sub {
-      font-size: 14px;
+    .folio-kicker::before {
+      content: "";
+      width: 18px;
+      height: 1.5px;
+      background: var(--terracotta);
+    }
+
+    .cover h1 {
+      font-size: clamp(25px, 6.4vw, 42px);
+      line-height: 1.05;
+      letter-spacing: -0.025em;
+      margin: 0;
+    }
+
+    .ledger-strip {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 1px;
+      background: var(--rule);
+      border: 1px solid var(--rule);
+      border-radius: 12px;
+      overflow: hidden;
+      width: 100%;
+      max-width: 460px;
+    }
+
+    .ledger-cell {
+      background: var(--paper-card);
+      padding: 7px 6px;
+      text-align: center;
+    }
+
+    .ledger-num {
+      font-family: var(--serif);
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.05;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .ledger-num--accent {
+      color: var(--terracotta);
+    }
+
+    .ledger-lbl {
+      font-size: 10px;
+      font-weight: 600;
       color: var(--ink-muted);
-      max-width: 34ch;
-      margin-bottom: 18px;
+      margin-top: 2px;
+      white-space: nowrap;
     }
 
-    .spot-phone {
-      width: min(264px, 76vw);
-      padding: 9px;
-      border-radius: 32px;
-      background: linear-gradient(155deg, #33251D 0%, #1D140F 100%);
-      box-shadow: var(--shadow-md);
-      margin-bottom: 18px;
-    }
-
-    .spot-phone .phone-screen {
-      border-radius: 23px;
-    }
-
-    .spot-controls {
+    .cover-actions {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       justify-content: center;
-      gap: 10px;
+      gap: 9px;
       width: 100%;
     }
 
-    .spot-caption {
-      margin-top: 12px;
-      font-size: 13px;
-      color: var(--ink-muted);
-      min-height: 20px;
+    .btn-join {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 11px 19px;
+      border-radius: 999px;
+      background: var(--terracotta);
+      color: #FFFDF9;
+      font-size: 13.5px;
+      font-weight: 700;
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      box-shadow:
+        0 9px 20px -6px rgba(182, 81, 40, 0.4),
+        inset 0 1px 0 rgba(255, 255, 255, 0.24);
+      transition: transform 0.2s var(--ease), background-color 0.2s var(--ease), box-shadow 0.2s var(--ease);
     }
 
-    /* ==========================================================================
-       Screenshots Gallery
-       ========================================================================== */
-    .gallery-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
-      gap: 20px;
+    .btn-join:hover {
+      background: var(--terracotta-deep);
+      transform: translateY(-2px);
+      box-shadow: 0 14px 26px -8px rgba(143, 58, 24, 0.46);
     }
 
-    .shot-card {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius-lg);
-      padding: 16px;
+    .play-trust-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 6px 12px 6px 9px;
+      border-radius: 12px;
+      background: var(--paper-card);
+      border: 1px solid var(--rule-strong);
+      box-shadow: 0 3px 10px rgba(32, 22, 16, 0.06);
+    }
+
+    .play-prism {
+      width: 21px;
+      height: 21px;
+      flex-shrink: 0;
+    }
+
+    .play-trust-text {
       display: flex;
       flex-direction: column;
-      box-shadow: var(--shadow-xs);
-      transition: transform 0.2s var(--ease), box-shadow 0.2s var(--ease), border-color 0.2s var(--ease);
+      line-height: 1.24;
+      text-align: right;
     }
 
-    .shot-card:hover {
-      transform: translateY(-3px);
-      box-shadow: var(--shadow-md);
-      border-color: var(--border-strong);
-    }
-
-    .shot-trigger {
-      display: block;
-      width: 100%;
-      padding: 0;
-      border: none;
-      background: transparent;
+    .play-trust-en {
+      font-size: 10.5px;
+      font-weight: 700;
+      color: var(--teal-deep);
+      direction: ltr;
       text-align: left;
     }
 
-    .shot-bezel {
+    .play-trust-ar {
+      direction: rtl;
+      font-family: var(--arabic);
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      white-space: nowrap;
+    }
+
+    .cover-facts {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 6px 14px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .cover-facts span {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+
+    .cover-facts span::before {
+      content: "";
+      width: 5px;
+      height: 5px;
+      border-radius: 1px;
+      background: var(--amber-bright);
+      transform: rotate(45deg);
+      flex-shrink: 0;
+    }
+
+    /* ==========================================================================
+       Hero 3D Auto-Shuffle Card Deck (Dominant Visual Focal Point)
+       ========================================================================== */
+    .stage-3d {
+      position: relative;
+      width: min(390px, 100%);
+      height: 412px;
+      transform-style: preserve-3d;
+      transform: rotateX(var(--rx, 1.5deg)) rotateY(var(--ry, -2deg));
+      transition: transform 0.35s var(--ease);
+      touch-action: pan-y;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    .stage-plate-ring {
+      position: absolute;
+      inset: 22px 24px 18px;
+      border-radius: 50%;
+      border: 1px dashed rgba(155, 105, 22, 0.30);
+      background: radial-gradient(circle, rgba(214, 155, 51, 0.17) 0%, rgba(182, 81, 40, 0.08) 46%, transparent 72%);
+      transform: translateZ(-80px);
+      pointer-events: none;
+    }
+
+    .shuffle-deck {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      cursor: grab;
+    }
+
+    .shuffle-deck.is-dragging {
+      cursor: grabbing;
+    }
+
+    .deck-card {
+      position: absolute;
+      left: 50%;
+      top: 10px;
+      width: 228px;
+      height: 386px;
+      margin-left: -114px;
+      border-radius: 26px;
+      padding: 6px;
+      background: linear-gradient(158deg, #3A2A20 0%, #19110C 100%);
+      box-shadow:
+        0 28px 54px -14px rgba(24, 15, 10, 0.38),
+        0 10px 22px -6px rgba(24, 15, 10, 0.2),
+        inset 0 0 0 1px rgba(255, 241, 224, 0.2);
+      transform-style: preserve-3d;
+      transition:
+        transform 0.62s var(--ease),
+        opacity 0.52s var(--ease),
+        box-shadow 0.4s var(--ease);
+      will-change: transform, opacity;
+      opacity: 0;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    .deck-card-inner {
+      position: relative;
+      width: 100%;
+      height: 100%;
       border-radius: 20px;
-      padding: 7px;
-      background: #231913;
-      box-shadow: 0 8px 20px rgba(32, 22, 16, 0.14);
-      margin-bottom: 14px;
-    }
-
-    .shot-screen {
-      border-radius: 14px;
       overflow: hidden;
-      aspect-ratio: 9 / 16;
-      background: var(--bg-cream);
+      background: var(--paper);
     }
 
-    .shot-screen img {
+    .deck-card img {
       width: 100%;
       height: 100%;
       object-fit: cover;
       object-position: top center;
-      transition: transform 0.3s var(--ease);
+      display: block;
+      pointer-events: none;
+      -webkit-user-drag: none;
     }
 
-    .shot-card:hover .shot-screen img {
-      transform: scale(1.02);
+    .deck-card[data-depth="0"] {
+      opacity: 1;
+      z-index: 8;
+      pointer-events: auto;
+      transform: translate3d(var(--drag-x, 0px), 0, 56px) rotateY(0deg) rotateZ(calc(-1deg + var(--drag-rot, 0deg))) scale(1);
+      box-shadow:
+        0 34px 66px -14px rgba(20, 12, 7, 0.42),
+        0 12px 26px -6px rgba(182, 81, 40, 0.16),
+        inset 0 0 0 1px rgba(255, 241, 224, 0.24);
     }
 
-    .shot-step {
-      font-size: 11px;
-      font-weight: 700;
-      letter-spacing: 0.1em;
-      text-transform: uppercase;
-      color: var(--terracotta);
-      margin-bottom: 4px;
+    .shuffle-deck.is-dragging .deck-card[data-depth="0"] {
+      transition: none;
     }
 
-    .shot-card h3 {
-      font-size: 17px;
-      margin-bottom: 5px;
+    .deck-card[data-depth="1"] {
+      opacity: 0.96;
+      z-index: 6;
+      pointer-events: auto;
+      transform: translate3d(40%, 14px, 12px) rotateY(-12deg) rotateZ(7deg) scale(0.86);
     }
 
-    .shot-card p {
-      font-size: 13.5px;
-      line-height: 1.55;
-      color: var(--ink-muted);
+    .deck-card[data-depth="2"] {
+      opacity: 0.92;
+      z-index: 5;
+      pointer-events: auto;
+      transform: translate3d(-40%, 18px, -12px) rotateY(13deg) rotateZ(-7.5deg) scale(0.83);
     }
 
-    .gallery-hint {
-      margin-top: 18px;
-      font-size: 13px;
-      color: var(--ink-muted);
+    .deck-card[data-depth="3"] {
+      opacity: 0.72;
+      z-index: 4;
+      transform: translate3d(62%, 30px, -48px) rotateY(-17deg) rotateZ(12deg) scale(0.74);
+    }
+
+    .deck-card[data-depth="4"] {
+      opacity: 0.62;
+      z-index: 3;
+      transform: translate3d(-62%, 34px, -74px) rotateY(18deg) rotateZ(-12.5deg) scale(0.70);
+    }
+
+    .deck-card[data-depth="5"],
+    .deck-card[data-depth="6"],
+    .deck-card[data-depth="7"] {
+      opacity: 0;
+      z-index: 1;
+      transform: translate3d(0, 36px, -110px) scale(0.64);
+    }
+
+    .deck-card.is-exiting-next {
+      opacity: 0 !important;
+      z-index: 2 !important;
+      transform: translate3d(96%, -22px, 10px) rotateY(-22deg) rotateZ(16deg) scale(0.84) !important;
+      transition: transform 0.56s cubic-bezier(0.32, 0.04, 0.25, 1), opacity 0.46s ease !important;
+    }
+
+    .deck-card.is-exiting-prev {
+      opacity: 0 !important;
+      z-index: 2 !important;
+      transform: translate3d(-96%, -22px, 10px) rotateY(22deg) rotateZ(-16deg) scale(0.84) !important;
+      transition: transform 0.56s cubic-bezier(0.32, 0.04, 0.25, 1), opacity 0.46s ease !important;
+    }
+
+    .deck-card-badge {
+      position: absolute;
+      left: 8px;
+      right: 8px;
+      bottom: 8px;
       display: flex;
       align-items: center;
+      justify-content: space-between;
+      gap: 6px;
+      padding: 6px 9px;
+      border-radius: 12px;
+      background: rgba(255, 253, 250, 0.94);
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      border: 1px solid rgba(206, 191, 169, 0.9);
+      box-shadow: 0 6px 16px rgba(24, 15, 10, 0.22);
+      pointer-events: none;
+    }
+
+    .deck-card-title {
+      font-family: var(--serif);
+      font-size: 12.5px;
+      font-weight: 700;
+      color: var(--ink);
+      line-height: 1.1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .deck-card-sub {
+      display: block;
+      font-family: var(--sans);
+      font-size: 9.5px;
+      font-weight: 700;
+      color: var(--teal-deep);
+      margin-top: 1px;
+    }
+
+    .deck-card-kind {
+      flex-shrink: 0;
+      font-size: 9px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      padding: 2px 6px;
+      border-radius: 999px;
+      background: var(--paper-sand);
+      color: var(--ink-muted);
+    }
+
+    .deck-card-kind--real {
+      background: var(--teal-tint);
+      color: var(--teal-deep);
+    }
+
+    .deck-zoom-btn {
+      position: absolute;
+      top: 9px;
+      right: 9px;
+      z-index: 4;
+      width: 28px;
+      height: 28px;
+      border-radius: 999px;
+      border: 1px solid rgba(255, 255, 255, 0.35);
+      background: rgba(30, 20, 14, 0.72);
+      color: #FFFDF9;
+      display: grid;
+      place-items: center;
+      padding: 0;
+      backdrop-filter: blur(4px);
+      transition: transform 0.18s var(--ease), background-color 0.18s var(--ease);
+    }
+
+    .deck-zoom-btn:hover {
+      background: var(--terracotta);
+      transform: scale(1.06);
+    }
+
+    .medallion-3d {
+      position: absolute;
+      right: 4px;
+      top: -4px;
+      width: 72px;
+      height: 72px;
+      z-index: 9;
+      transform: translateZ(84px) rotateZ(6deg);
+      filter:
+        drop-shadow(0 16px 18px rgba(32, 22, 16, 0.34))
+        drop-shadow(0 4px 8px rgba(182, 81, 40, 0.22));
+      animation: float-slow 6.5s ease-in-out infinite;
+      pointer-events: none;
+    }
+
+    .deck-controls {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      margin-top: 8px;
+      width: 100%;
+      max-width: 390px;
+      z-index: 12;
+    }
+
+    .deck-nav-btn {
+      width: 32px;
+      height: 32px;
+      border-radius: 999px;
+      border: 1px solid var(--rule-strong);
+      background: var(--paper-card);
+      color: var(--ink);
+      font-size: 16px;
+      font-weight: 700;
+      line-height: 1;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(32, 22, 16, 0.08);
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.18s var(--ease);
+    }
+
+    .deck-nav-btn:hover {
+      background: var(--terracotta-tint);
+      border-color: var(--terracotta);
+      color: var(--terracotta-deep);
+      transform: translateY(-1px);
+    }
+
+    .deck-status-pill {
+      position: relative;
+      overflow: hidden;
+      display: inline-flex;
+      align-items: center;
       gap: 7px;
+      padding: 6px 13px;
+      border-radius: 999px;
+      background: var(--paper-card);
+      border: 1px solid var(--rule-strong);
+      font-size: 11.5px;
+      font-weight: 700;
+      color: var(--ink);
+      box-shadow: 0 3px 10px rgba(32, 22, 16, 0.07);
+      min-width: 0;
+      flex: 0 1 auto;
+    }
+
+    .deck-status-count {
+      color: var(--terracotta);
+      font-variant-numeric: tabular-nums;
+      flex-shrink: 0;
+    }
+
+    .deck-status-name {
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 145px;
+    }
+
+    .deck-progress {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 2px;
+      background: rgba(182, 81, 40, 0.14);
+    }
+
+    .deck-progress-bar {
+      height: 100%;
+      width: 100%;
+      background: var(--terracotta);
+      transform-origin: left center;
+      transform: scaleX(0);
+    }
+
+    .deck-progress-bar.is-running {
+      animation: deck-timer 3.4s linear forwards;
+    }
+
+    @keyframes deck-timer {
+      from { transform: scaleX(0); }
+      to { transform: scaleX(1); }
+    }
+
+    .deck-pause-btn {
+      height: 32px;
+      padding: 0 10px;
+      border-radius: 999px;
+      border: 1px solid var(--rule-strong);
+      background: var(--paper-card);
+      color: var(--ink-muted);
+      font-size: 10.5px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      flex-shrink: 0;
+      box-shadow: 0 3px 10px rgba(32, 22, 16, 0.07);
+    }
+
+    .deck-pause-btn:hover {
+      color: var(--ink);
+      border-color: var(--terracotta);
+    }
+
+    .deck-hint {
+      margin-top: 4px;
+      font-size: 10.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+      text-align: center;
+      letter-spacing: 0.02em;
+    }
+
+    @keyframes float-slow {
+      0%, 100% {
+        transform: translateZ(84px) translateY(0px) rotateZ(6deg);
+      }
+      50% {
+        transform: translateZ(92px) translateY(-6px) rotateZ(2deg);
+      }
     }
 
     /* ==========================================================================
-       Join the Closed Test Section
+       RTL Auto-Loop Arabic Cards Marquee
        ========================================================================== */
-    .join-card {
-      background: linear-gradient(145deg, var(--espresso) 0%, #2C1D15 58%, #3A251A 100%);
-      color: #F6EFE6;
-      border-radius: var(--radius-xl);
-      padding: 36px 24px;
-      position: relative;
-      overflow: hidden;
-      box-shadow: 0 24px 56px rgba(32, 22, 16, 0.24);
-      border: 1px solid rgba(226, 168, 66, 0.24);
+    .ar-marquee-section {
+      margin-top: 12px;
+      padding: 2px 0 4px;
     }
 
-    .join-card::before {
-      content: "";
+    .ar-marquee-shell {
+      position: relative;
+      overflow: hidden;
+      border-radius: 16px;
+      padding: 8px 0;
+      background: linear-gradient(90deg, rgba(242, 234, 222, 0.45), rgba(255, 253, 250, 0.8), rgba(242, 234, 222, 0.45));
+      border: 1px solid var(--rule);
+      -webkit-mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+      mask-image: linear-gradient(to right, transparent 0%, #000 4%, #000 96%, transparent 100%);
+    }
+
+    .ar-marquee-track {
+      display: flex;
+      direction: ltr;
+      width: max-content;
+      animation: ar-marquee-scroll 46s linear infinite;
+      will-change: transform;
+    }
+
+    .ar-marquee-shell:hover .ar-marquee-track,
+    .ar-marquee-shell:focus-within .ar-marquee-track,
+    .ar-marquee-shell.is-paused .ar-marquee-track {
+      animation-play-state: paused;
+    }
+
+    .ar-marquee-group {
+      display: flex;
+      align-items: stretch;
+      gap: 11px;
+      padding-right: 11px;
+      flex-shrink: 0;
+    }
+
+    .ar-card {
+      direction: rtl;
+      text-align: right;
+      font-family: var(--arabic);
+      font-size: 13.5px;
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--ink);
+      background: var(--paper-card);
+      border: 1px solid var(--rule-strong);
+      border-inline-start: 3.5px solid var(--terracotta);
+      border-radius: 11px 5px 5px 11px;
+      padding: 8px 14px;
+      white-space: nowrap;
+      box-shadow: 0 6px 14px -8px rgba(32, 22, 16, 0.16);
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: transform 0.2s var(--ease), border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .ar-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 10px 20px -8px rgba(32, 22, 16, 0.22);
+    }
+
+    .ar-card--teal { border-inline-start-color: var(--teal); color: var(--teal-deep); }
+    .ar-card--amber { border-inline-start-color: var(--amber); }
+    .ar-card--slate { border-inline-start-color: var(--slate); }
+    .ar-card--plum { border-inline-start-color: var(--plum); }
+    .ar-card--sage { border-inline-start-color: var(--sage); }
+    .ar-card--berry { border-inline-start-color: var(--berry); }
+
+    .ar-card-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 999px;
+      background: currentColor;
+      opacity: 0.55;
+      flex-shrink: 0;
+    }
+
+    @keyframes ar-marquee-scroll {
+      0% { transform: translate3d(-50%, 0, 0); }
+      100% { transform: translate3d(0%, 0, 0); }
+    }
+
+    /* ==========================================================================
+       Spread 2: Closed-Test Access Slip (Positioned in First Third!)
+       ========================================================================== */
+    .join-spread {
+      padding: 8px 0 34px;
+      position: relative;
+      z-index: 10;
+    }
+
+    .join-folio {
+      position: relative;
+      background:
+        radial-gradient(circle at 92% 16%, rgba(214, 155, 51, 0.16), transparent 38%),
+        linear-gradient(155deg, #271B13 0%, var(--espresso) 100%);
+      color: #F6EDE0;
+      border-radius: 26px;
+      border: 1px solid rgba(214, 155, 51, 0.28);
+      padding: 24px 20px;
+      box-shadow: var(--shadow-espresso);
+      overflow: visible;
+    }
+
+    .join-layers-3d {
+      display: none;
       position: absolute;
-      right: -80px;
-      top: -80px;
-      width: 300px;
-      height: 300px;
-      border-radius: 50%;
-      background: radial-gradient(circle, rgba(226, 168, 66, 0.22), transparent 68%);
+      width: 98px;
+      height: 98px;
+      left: -26px;
+      top: -32px;
+      filter:
+        drop-shadow(0 18px 22px rgba(15, 9, 5, 0.45))
+        drop-shadow(0 4px 10px rgba(214, 155, 51, 0.2));
       pointer-events: none;
     }
 
     .join-grid {
       display: grid;
       grid-template-columns: 1fr;
-      gap: 32px;
-      position: relative;
-      z-index: 1;
+      gap: 20px;
+      align-items: center;
     }
 
-    .join-eyebrow {
+    .join-badge-row {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px 12px;
+      margin-bottom: 10px;
+    }
+
+    .join-pill {
       display: inline-flex;
       align-items: center;
-      gap: 8px;
-      padding: 6px 13px;
+      gap: 7px;
+      padding: 5px 12px;
       border-radius: 999px;
-      background: rgba(226, 168, 66, 0.14);
-      border: 1px solid rgba(226, 168, 66, 0.34);
-      color: #F2C97D;
-      font-size: 12px;
+      background: rgba(21, 102, 90, 0.32);
+      border: 1px solid rgba(111, 206, 189, 0.34);
+      font-size: 11.5px;
       font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      margin-bottom: 18px;
+      color: #B8EDE2;
+      letter-spacing: 0.04em;
     }
 
-    .join-card h2 {
-      color: #FFFBF5;
-      font-size: clamp(28px, 4.4vw, 40px);
-      margin-bottom: 14px;
+    .join-ar-trust {
+      direction: rtl;
+      font-family: var(--arabic);
+      font-size: 13.5px;
+      font-weight: 700;
+      color: #F3D18E;
     }
 
-    .join-lead {
-      font-size: 16px;
-      line-height: 1.7;
-      color: #DFD2C2;
-      max-width: 52ch;
-      margin-bottom: 24px;
+    .join-copy h2 {
+      color: #FFFDF8;
+      font-size: clamp(24px, 3.6vw, 33px);
+      margin-bottom: 10px;
     }
 
     .join-steps {
@@ -1243,166 +1026,111 @@
       margin: 0;
       padding: 0;
       display: grid;
-      gap: 14px;
+      gap: 7px;
+      font-size: 13.5px;
+      color: #DFD1BF;
     }
 
     .join-steps li {
       display: flex;
-      gap: 13px;
-      align-items: flex-start;
-      font-size: 14.5px;
-      color: #E8DDD0;
+      align-items: baseline;
+      gap: 9px;
     }
 
-    .step-num {
-      width: 26px;
-      height: 26px;
-      border-radius: 50%;
-      background: rgba(226, 168, 66, 0.18);
-      border: 1px solid rgba(226, 168, 66, 0.42);
-      color: #F3CB81;
-      font-family: var(--font-serif);
-      font-size: 13px;
+    .step-idx {
+      font-family: var(--serif);
       font-weight: 700;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      flex-shrink: 0;
-      margin-top: 1px;
-    }
-
-    .join-panel {
-      background: rgba(255, 252, 247, 0.06);
-      border: 1px solid rgba(255, 240, 220, 0.15);
-      border-radius: var(--radius-lg);
-      padding: 24px;
-    }
-
-    .join-panel-head {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-      padding-bottom: 16px;
-      margin-bottom: 18px;
-      border-bottom: 1px solid rgba(255, 240, 220, 0.12);
-    }
-
-    .join-panel-icon {
-      width: 48px;
-      height: 48px;
-      border-radius: 12px;
-      flex-shrink: 0;
-    }
-
-    .join-panel-head h3 {
-      color: #FFFBF5;
-      font-size: 19px;
-      margin-bottom: 2px;
-    }
-
-    .join-panel-head p {
       font-size: 13px;
-      color: #D2C3B2;
+      color: #E7B356;
+      flex-shrink: 0;
     }
 
-    .field {
-      margin-bottom: 14px;
+    .join-form-box {
+      background: rgba(255, 250, 242, 0.06);
+      border: 1px solid rgba(235, 212, 182, 0.2);
+      border-radius: 18px;
+      padding: 16px;
+    }
+
+    .form-fields {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 11px;
     }
 
     .field label {
       display: block;
-      font-size: 13px;
-      font-weight: 600;
-      color: #EFE4D6;
-      margin-bottom: 6px;
+      font-size: 11.5px;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #DFCBB2;
+      margin-bottom: 5px;
     }
 
     .field input,
     .field select {
       width: 100%;
-      padding: 12px 14px;
-      border-radius: 12px;
-      border: 1px solid rgba(255, 240, 220, 0.22);
-      background: rgba(20, 14, 10, 0.55);
-      color: #FFFBF5;
-      font: inherit;
-      font-size: 15px;
-    }
-
-    .field input::placeholder {
-      color: #A99A8A;
-    }
-
-    .field select option {
-      background: #221913;
-      color: #FFFBF5;
-    }
-
-    .join-submit-row {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-      margin-top: 18px;
-    }
-
-    .join-submit-row .btn {
-      width: 100%;
-    }
-
-    .join-trust {
-      display: flex;
-      align-items: flex-start;
-      gap: 10px;
-      margin-top: 12px;
-      padding: 11px 13px;
+      height: 44px;
+      padding: 0 13px;
       border-radius: 11px;
-      background: rgba(21, 102, 90, 0.2);
-      border: 1px solid rgba(114, 210, 194, 0.3);
-      font-size: 12.5px;
-      line-height: 1.5;
-      color: #E3F3EF;
+      border: 1px solid rgba(235, 212, 182, 0.28);
+      background: #FFFDF9;
+      color: var(--ink);
+      font-family: var(--sans);
+      font-size: 14.5px;
+      font-weight: 500;
     }
 
-    .join-trust svg {
-      color: #8CD9CA;
-      flex-shrink: 0;
-      margin-top: 2px;
+    .field input:focus,
+    .field select:focus {
+      outline: none;
+      border-color: var(--amber-bright);
+      box-shadow: 0 0 0 3px rgba(214, 155, 51, 0.28);
     }
 
-    .join-trust strong {
-      color: #FFFFFF;
-      font-weight: 700;
+    .btn-submit {
+      width: 100%;
+      height: 46px;
+      border: 0;
+      border-radius: 11px;
+      background: linear-gradient(180deg, #E8B14E 0%, #D4952E 100%);
+      color: var(--espresso);
+      font-size: 14.5px;
+      font-weight: 800;
+      letter-spacing: 0.01em;
+      box-shadow: 0 10px 22px -6px rgba(214, 155, 51, 0.45);
+      transition: transform 0.18s var(--ease), filter 0.18s var(--ease);
     }
 
-    .join-trust-ar {
-      display: block;
-      margin-top: 4px;
-      direction: rtl;
-      text-align: right;
-      font-family: var(--font-arabic);
-      font-size: 13px;
-      font-weight: 600;
-      line-height: 1.6;
-      color: #A8E6DA;
+    .btn-submit:hover:not(:disabled) {
+      transform: translateY(-1px);
+      filter: brightness(1.04);
     }
 
-    .join-note {
-      font-size: 12.5px;
-      line-height: 1.5;
-      color: #C2B3A2;
-      margin-top: 10px;
+    .btn-submit:disabled {
+      opacity: 0.65;
+      cursor: wait;
+    }
+
+    .form-foot {
+      margin-top: 9px;
+      font-size: 11.5px;
+      color: #C4B4A2;
+      line-height: 1.45;
     }
 
     .join-feedback {
-      margin-top: 14px;
-      padding: 13px 15px;
-      border-radius: 12px;
-      background: rgba(21, 102, 90, 0.28);
-      border: 1px solid rgba(114, 210, 194, 0.38);
-      color: #E7FAF6;
-      font-size: 13.5px;
-      line-height: 1.55;
       display: none;
+      margin-top: 10px;
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 13px;
+      font-weight: 600;
+      line-height: 1.45;
+      background: rgba(232, 177, 78, 0.16);
+      border: 1px solid rgba(232, 177, 78, 0.42);
+      color: #FFF4DF;
     }
 
     .join-feedback.is-visible {
@@ -1410,140 +1138,361 @@
     }
 
     /* ==========================================================================
-       Footer
+       Spread 3: Seven Floating Specimen Plates (Asymmetric 3D Collage)
        ========================================================================== */
-    .site-footer {
-      padding: 40px 0 48px;
-      border-top: 1px solid var(--border);
-      background: var(--bg-cream);
+    .plates-section {
+      padding: 16px 0 46px;
     }
 
-    .footer-inner {
+    .plates-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 12px;
+      padding-bottom: 14px;
+      margin-bottom: 24px;
+      border-bottom: 1px solid var(--rule);
+    }
+
+    .plates-head h2 {
+      font-size: clamp(26px, 4vw, 38px);
+    }
+
+    .plates-sub {
+      font-size: 13.5px;
+      font-weight: 600;
+      color: var(--ink-muted);
+    }
+
+    .plates-wall {
       display: grid;
       grid-template-columns: 1fr;
       gap: 20px;
+      perspective: 1600px;
     }
 
-    .footer-brand {
+    .plate-card {
+      position: relative;
+      background: var(--paper-card);
+      border: 1px solid var(--rule);
+      border-radius: 22px;
+      padding: 16px;
+      box-shadow: var(--shadow-card);
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      transform-style: preserve-3d;
+      transition: transform 0.34s var(--ease), box-shadow 0.34s var(--ease), border-color 0.24s ease;
+    }
+
+    .plate-card::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      border-radius: 22px;
+      pointer-events: none;
+      box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.85);
+    }
+
+    .plate-card:hover {
+      box-shadow: var(--shadow-card-hover);
+      border-color: var(--rule-strong);
+      z-index: 8;
+    }
+
+    .plate-meta {
       display: flex;
       align-items: center;
-      gap: 12px;
-      margin-bottom: 10px;
+      justify-content: space-between;
+      gap: 8px;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
     }
 
-    .footer-brand img {
-      width: 34px;
-      height: 34px;
-      border-radius: 9px;
-    }
-
-    .footer-brand strong {
-      font-family: var(--font-serif);
-      font-size: 17px;
-      color: var(--ink);
-    }
-
-    .footer-disclaimer {
-      font-size: 13.5px;
-      line-height: 1.6;
+    .plate-num {
       color: var(--ink-muted);
-      max-width: 60ch;
     }
 
-    .footer-meta {
+    .plate-kind {
+      padding: 3px 8px;
+      border-radius: 999px;
+      font-size: 10px;
+      letter-spacing: 0.05em;
+      background: var(--paper-sand);
+      color: var(--ink-muted);
+    }
+
+    .plate-kind--real {
+      background: var(--teal-tint);
+      color: var(--teal-deep);
+    }
+
+    .plate-screen-btn {
+      position: relative;
+      display: block;
+      width: 100%;
+      padding: 7px;
+      border: 0;
+      border-radius: 20px;
+      background: linear-gradient(160deg, #32231B 0%, #19110D 100%);
+      box-shadow: 0 14px 28px -10px rgba(24, 15, 10, 0.34);
+      overflow: hidden;
+      transition: transform 0.28s var(--ease);
+    }
+
+    .plate-card:hover .plate-screen-btn {
+      transform: translateY(-2px);
+    }
+
+    .plate-screen-frame {
+      border-radius: 14px;
+      overflow: hidden;
+      background: var(--paper);
+      aspect-ratio: 9 / 13.8;
+    }
+
+    .plate-screen-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .plate-body h3 {
+      font-size: 22px;
+      margin-bottom: 5px;
+    }
+
+    .plate-count {
+      display: inline-block;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 3px 9px;
+      border-radius: 7px;
+      margin-bottom: 8px;
+    }
+
+    .count--teal { background: var(--teal-tint); color: var(--teal-deep); }
+    .count--terracotta { background: var(--terracotta-tint); color: var(--terracotta-deep); }
+    .count--amber { background: var(--amber-tint); color: var(--amber); }
+    .count--slate { background: var(--slate-tint); color: var(--slate); }
+    .count--plum { background: var(--plum-tint); color: var(--plum); }
+    .count--sage { background: var(--sage-tint); color: var(--sage); }
+    .count--berry { background: var(--berry-tint); color: var(--berry); }
+
+    .plate-line {
+      font-size: 14px;
+      color: var(--ink-body);
+      line-height: 1.48;
+    }
+
+    .atlas-toggle-bar {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 999px;
+      background: var(--paper-sand);
+      border: 1px solid var(--rule);
+      margin-top: 10px;
+    }
+
+    .atlas-mode-btn {
+      border: 0;
+      background: transparent;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink-muted);
+    }
+
+    .atlas-mode-btn[aria-pressed="true"] {
+      background: var(--teal);
+      color: #FFFFFF;
+    }
+
+    /* Progress Companion Mini-Bar inside Plate 07 / Strip */
+    .progress-strip {
+      margin-top: 26px;
+      background: var(--paper-sand);
+      border: 1px solid var(--rule-strong);
+      border-radius: 20px;
+      padding: 16px;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+      align-items: center;
+      box-shadow: 0 12px 26px -14px rgba(32, 22, 16, 0.16);
+    }
+
+    .progress-thumb-btn {
+      width: 112px;
+      padding: 5px;
+      border: 0;
+      border-radius: 16px;
+      background: var(--espresso);
+      box-shadow: 0 12px 24px rgba(24, 15, 10, 0.25);
+      transform: rotate(-2.5deg);
+      transition: transform 0.25s var(--ease);
+    }
+
+    .progress-thumb-btn:hover {
+      transform: rotate(0deg) translateY(-3px);
+    }
+
+    .progress-thumb-btn img {
+      border-radius: 11px;
+      aspect-ratio: 9 / 14;
+      object-fit: cover;
+      object-position: top center;
+    }
+
+    .progress-copy h3 {
+      font-size: 20px;
+      margin-bottom: 4px;
+    }
+
+    .progress-copy p {
+      font-size: 14px;
+      color: var(--ink-body);
+    }
+
+    .progress-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+
+    .progress-pills span {
+      font-size: 12px;
+      font-weight: 700;
+      color: var(--ink);
+      background: var(--paper-card);
+      border: 1px solid var(--rule);
+      padding: 5px 10px;
+      border-radius: 999px;
+    }
+
+    /* ==========================================================================
+       Footer Colophon
+       ========================================================================== */
+    .colophon {
+      border-top: 1px solid var(--rule);
+      background: var(--paper-warm);
+      padding: 22px 0 28px;
+    }
+
+    .colophon-inner {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px 24px;
-      padding-top: 20px;
-      border-top: 1px solid var(--border);
-      font-size: 13px;
-      color: var(--ink-muted);
+      gap: 14px;
     }
 
-    .footer-links {
+    .colophon-brand {
       display: flex;
-      flex-wrap: wrap;
-      gap: 18px;
+      align-items: center;
+      gap: 10px;
     }
 
-    .footer-links a:hover {
+    .colophon-brand img {
+      width: 28px;
+      height: 28px;
+      border-radius: 7px;
+    }
+
+    .colophon-brand strong {
+      font-family: var(--serif);
+      font-size: 15px;
+      color: var(--ink);
+    }
+
+    .colophon-note {
+      font-size: 12.5px;
+      color: var(--ink-muted);
+      max-width: 580px;
+    }
+
+    .colophon-right {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      font-size: 12.5px;
+      font-weight: 700;
       color: var(--terracotta);
     }
 
     /* ==========================================================================
-       Lightbox Modal (Vanilla JS)
+       Lightbox Viewer
        ========================================================================== */
     .lightbox {
       position: fixed;
       inset: 0;
       z-index: 200;
-      background: rgba(24, 17, 13, 0.88);
-      backdrop-filter: blur(8px);
-      -webkit-backdrop-filter: blur(8px);
       display: none;
       align-items: center;
       justify-content: center;
-      padding: 20px;
+      padding: 18px;
+      background: rgba(20, 14, 10, 0.84);
+      backdrop-filter: blur(8px);
     }
 
     .lightbox.is-open {
       display: flex;
     }
 
-    .lightbox-dialog {
-      width: 100%;
-      max-width: 440px;
-      background: var(--surface);
-      border-radius: var(--radius-lg);
-      padding: 18px;
-      box-shadow: 0 28px 72px rgba(0, 0, 0, 0.45);
+    .lightbox-panel {
+      width: min(460px, 100%);
+      max-height: 92vh;
+      background: var(--paper-card);
+      border-radius: 22px;
+      border: 1px solid var(--rule-strong);
+      overflow: hidden;
       display: flex;
       flex-direction: column;
-      gap: 14px;
+      box-shadow: 0 32px 70px rgba(0, 0, 0, 0.5);
     }
 
     .lightbox-top {
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--rule);
     }
 
-    .lightbox-title {
-      font-family: var(--font-serif);
-      font-size: 18px;
-      color: var(--ink);
+    .lightbox-top h3 {
+      font-size: 17px;
     }
 
     .lightbox-close {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid var(--border);
-      background: var(--bg-cream);
-      color: var(--ink);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--rule);
+      background: var(--paper-sand);
       font-size: 20px;
       line-height: 1;
+      color: var(--ink);
     }
 
-    .lightbox-stage {
-      border-radius: 18px;
-      overflow: hidden;
-      background: #1B130E;
+    .lightbox-body {
+      background: #17110D;
+      padding: 14px;
       display: flex;
       justify-content: center;
-      max-height: 68vh;
+      overflow: auto;
     }
 
-    .lightbox-stage img {
+    .lightbox-body img {
       max-height: 68vh;
       width: auto;
-      object-fit: contain;
+      border-radius: 14px;
     }
 
     .lightbox-foot {
@@ -1551,872 +1500,652 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-    }
-
-    .lightbox-caption {
-      font-size: 13.5px;
-      color: var(--ink-soft);
-      line-height: 1.45;
+      padding: 12px 16px;
+      border-top: 1px solid var(--rule);
+      font-size: 13px;
+      color: var(--ink-body);
     }
 
     .lightbox-nav {
-      display: flex;
-      gap: 8px;
+      display: inline-flex;
+      gap: 6px;
       flex-shrink: 0;
     }
 
     .lightbox-nav button {
-      width: 36px;
-      height: 36px;
-      border-radius: 50%;
-      border: 1px solid var(--border-strong);
-      background: var(--bg-cream);
+      width: 34px;
+      height: 34px;
+      border-radius: 999px;
+      border: 1px solid var(--rule-strong);
+      background: var(--paper);
+      font-weight: 700;
       color: var(--ink);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
     }
 
     /* ==========================================================================
-       Responsive Breakpoints (Mobile-first)
+       Desktop & Tablet Responsive Editorial Geometry
        ========================================================================== */
-    @media (min-width: 640px) {
-      .container {
+    @media (min-width: 720px) {
+      .wrap {
         padding: 0 28px;
       }
 
-      .metric-cell {
-        padding: 20px 18px;
-      }
-
-      .metrics-ledger {
-        grid-template-columns: repeat(4, 1fr);
-      }
-
-      .modules-grid-4,
-      .modules-grid-2 {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .feature-list {
-        grid-template-columns: repeat(2, 1fr);
-      }
-
-      .join-card {
-        padding: 44px 40px;
-      }
-    }
-
-    @media (min-width: 900px) {
-      .section {
-        padding: 88px 0;
-      }
-
-      .nav-desktop {
+      .masthead-links {
         display: flex;
       }
 
-      .nav-cta-desktop {
-        display: inline-flex;
+      .ledger-strip {
+        grid-template-columns: repeat(4, 1fr);
       }
 
-      .menu-toggle,
-      .nav-mobile {
-        display: none !important;
+      .form-fields {
+        grid-template-columns: 1fr 1fr;
       }
 
-      .hero {
-        padding: 58px 0 84px;
+      .form-fields .btn-submit {
+        grid-column: 1 / -1;
       }
 
-      .hero-grid {
-        grid-template-columns: 1.15fr 0.85fr;
-        gap: 48px;
+      .progress-strip {
+        grid-template-columns: auto 1fr auto;
+        padding: 18px 24px;
+      }
+    }
+
+    @media (min-width: 960px) {
+      .cover {
+        padding: 18px 0 14px;
       }
 
-      .intro-layout {
-        grid-template-columns: 1.05fr 1fr;
-        gap: 48px;
-        align-items: center;
+      .cover-grid {
+        grid-template-columns: 0.78fr 1.22fr;
+        gap: 24px;
       }
 
-      .metrics-ledger {
-        grid-template-columns: repeat(2, 1fr);
+      .cover-copy {
+        display: flex;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 13px;
+        order: 1;
       }
 
-      .featured-inner {
-        grid-template-columns: 1.25fr 0.95fr;
-        gap: 32px;
+      .cover-head {
+        text-align: left;
       }
 
-      .features-layout {
-        grid-template-columns: 1.2fr 0.8fr;
-        gap: 36px;
-        align-items: center;
+      .folio-kicker {
+        justify-content: flex-start;
+        margin-bottom: 8px;
       }
 
-      .gallery-grid {
-        grid-template-columns: repeat(5, 1fr);
-        gap: 16px;
+      .cover h1 {
+        font-size: clamp(31px, 3.5vw, 42px);
+        max-width: 14ch;
+      }
+
+      .cover-compact-foot {
+        align-items: flex-start;
+        gap: 11px;
+        width: 100%;
+      }
+
+      .ledger-strip {
+        max-width: 420px;
+      }
+
+      .ledger-cell {
+        padding: 9px 10px;
+      }
+
+      .ledger-num {
+        font-size: 20px;
+      }
+
+      .cover-actions {
+        justify-content: flex-start;
+      }
+
+      .cover-facts {
+        justify-content: flex-start;
+      }
+
+      .stage-3d-wrap {
+        order: 2;
+        padding: 4px 0 2px;
+      }
+
+      .stage-3d {
+        width: 100%;
+        max-width: 660px;
+        height: 486px;
+      }
+
+      .deck-card {
+        width: 268px;
+        height: 462px;
+        margin-left: -134px;
+        top: 10px;
+        border-radius: 30px;
+        padding: 7px;
+      }
+
+      .deck-card-inner {
+        border-radius: 23px;
+      }
+
+      .deck-card[data-depth="1"] {
+        transform: translate3d(52%, 18px, 14px) rotateY(-12deg) rotateZ(7deg) scale(0.84);
+      }
+
+      .deck-card[data-depth="2"] {
+        transform: translate3d(-52%, 22px, -10px) rotateY(13deg) rotateZ(-7.5deg) scale(0.81);
+      }
+
+      .deck-card[data-depth="3"] {
+        transform: translate3d(84%, 36px, -48px) rotateY(-17deg) rotateZ(12deg) scale(0.72);
+      }
+
+      .deck-card[data-depth="4"] {
+        transform: translate3d(-84%, 40px, -74px) rotateY(18deg) rotateZ(-12.5deg) scale(0.68);
+      }
+
+      .medallion-3d {
+        width: 104px;
+        height: 104px;
+        right: 12px;
+        top: -8px;
+      }
+
+      .deck-controls {
+        max-width: 480px;
+        margin-top: 10px;
+      }
+
+      .deck-status-name {
+        max-width: 210px;
+      }
+
+      .ar-marquee-section {
+        margin-top: 14px;
+      }
+
+      .ar-card {
+        font-size: 14px;
+        padding: 9px 16px;
+      }
+
+      .join-folio {
+        padding: 24px 28px;
+      }
+
+      .join-layers-3d {
+        display: block;
       }
 
       .join-grid {
-        grid-template-columns: 1.1fr 0.9fr;
-        gap: 48px;
+        grid-template-columns: 0.95fr 1.05fr;
+        gap: 30px;
+      }
+
+      /* Asymmetric 12-Column Floating Specimen Wall */
+      .plates-wall {
+        grid-template-columns: repeat(12, 1fr);
+        gap: 24px;
+        align-items: start;
+      }
+
+      /* Plate 1: Eye Atlas — Featured wide horizontal floating folio */
+      .plate--atlas {
+        grid-column: span 7;
+        display: grid;
+        grid-template-columns: 230px 1fr;
         align-items: center;
+        gap: 20px;
+        padding: 20px;
+        transform: rotate(-0.85deg);
+      }
+
+      .plate--atlas .plate-meta {
+        grid-column: 1 / -1;
+      }
+
+      .plate--atlas:hover {
+        transform: rotate(0deg) translateY(-8px) translateZ(20px);
+      }
+
+      /* Plate 2: Ocular Ultrasound — Offset down, opposing tilt */
+      .plate--us {
+        grid-column: span 5;
+        margin-top: 22px;
+        transform: rotate(1.4deg);
+      }
+
+      .plate--us:hover {
+        transform: rotate(0deg) translateY(-8px) translateZ(20px);
+      }
+
+      .plate--us .plate-screen-frame {
+        aspect-ratio: 9 / 11.4;
+      }
+
+      /* Row 2: Three varied floating specimen plates */
+      .plate--oct {
+        grid-column: span 4;
+        margin-top: -18px;
+        transform: rotate(-1.5deg);
+      }
+
+      .plate--oct:hover {
+        transform: rotate(0deg) translateY(-8px) translateZ(20px);
+      }
+
+      .plate--orbital {
+        grid-column: span 4;
+        margin-top: 20px;
+        transform: rotate(0.9deg);
+      }
+
+      .plate--orbital:hover {
+        transform: rotate(0deg) translateY(-8px) translateZ(20px);
+      }
+
+      .plate--vf {
+        grid-column: span 4;
+        margin-top: -4px;
+        transform: rotate(1.7deg);
+      }
+
+      .plate--vf:hover {
+        transform: rotate(0deg) translateY(-8px) translateZ(20px);
+      }
+
+      /* Row 3: Exam preparation asymmetric pair */
+      .plate--osce {
+        grid-column: span 5;
+        margin-top: -10px;
+        transform: rotate(-1.2deg);
+      }
+
+      .plate--osce:hover {
+        transform: rotate(0deg) translateY(-8px) translateZ(20px);
+      }
+
+      .plate--osce .plate-screen-frame {
+        aspect-ratio: 9 / 11.8;
+      }
+
+      .plate--viva {
+        grid-column: span 7;
+        margin-top: 12px;
+        display: grid;
+        grid-template-columns: 220px 1fr;
+        align-items: center;
+        gap: 20px;
+        padding: 20px;
+        transform: rotate(1.0deg);
+      }
+
+      .plate--viva .plate-meta {
+        grid-column: 1 / -1;
+      }
+
+      .plate--viva:hover {
+        transform: rotate(0deg) translateY(-8px) translateZ(20px);
       }
     }
 
     @media (prefers-reduced-motion: reduce) {
-      html {
-        scroll-behavior: auto;
-      }
       *, *::before, *::after {
-        transition-duration: 0.01ms !important;
-        animation-duration: 0.01ms !important;
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+      }
+
+      .ar-marquee-shell {
+        overflow-x: auto;
+        -webkit-mask-image: none;
+        mask-image: none;
+      }
+
+      .ar-marquee-group[aria-hidden="true"] {
+        display: none;
       }
     }
   </style>
 </head>
 <body>
-  <a class="skip-link" href="#main">Skip to main content</a>
 
   <!-- ======================================================================
-       Header
+       Masthead
        ====================================================================== -->
-  <header class="site-header">
-    <div class="container header-inner">
-      <a class="brand" href="#top" aria-label="Ocular Imaging Investigations home">
-        <img class="brand-icon" src="assets/app-icon-retina-tree-3d.png" alt="Ocular Imaging Investigations app icon" width="38" height="38">
-        <span class="brand-text">
-          <span class="brand-name">Ocular Imaging</span>
-          <span class="brand-sub">Investigations · Android</span>
+  <header class="masthead">
+    <div class="wrap masthead-inner">
+      <a class="brand" href="#top">
+        <img src="assets/app-icon-retina-tree-3d.png" alt="Ocular Imaging Investigations retina icon" width="34" height="34">
+        <span>
+          <span class="brand-title">Ocular Imaging Investigations</span>
+          <span class="brand-meta">Offline Android Atlas</span>
         </span>
       </a>
 
-      <nav class="nav-desktop" aria-label="Primary">
-        <a href="#modules">7 Sections</a>
-        <a href="#features">Features</a>
-        <a href="#screenshots">Screenshots</a>
+      <nav class="masthead-links" aria-label="Primary">
         <a href="#join">Closed Test</a>
+        <a href="#plates">7 Sections</a>
+        <a href="#progress">Progress</a>
       </nav>
 
-      <div class="header-actions">
-        <a class="btn btn--primary btn--sm nav-cta-desktop" href="#join">Join Closed Test</a>
-        <button class="menu-toggle" type="button" aria-label="Toggle navigation menu" aria-expanded="false" aria-controls="mobile-nav">
-          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
-            <line x1="4" y1="7" x2="20" y2="7"></line>
-            <line x1="4" y1="12" x2="20" y2="12"></line>
-            <line x1="4" y1="17" x2="20" y2="17"></line>
-          </svg>
-        </button>
-      </div>
+      <a class="masthead-cta" href="#join">Join Closed Test</a>
     </div>
-
-    <nav id="mobile-nav" class="nav-mobile" aria-label="Mobile navigation">
-      <div class="nav-mobile-links">
-        <a href="#modules">7 Sections</a>
-        <a href="#features">Features</a>
-        <a href="#screenshots">Screenshots</a>
-        <a href="#join">Join the Closed Test</a>
-      </div>
-      <a class="btn btn--primary" href="#join" style="width:100%;">Join Closed Test</a>
-    </nav>
   </header>
 
-  <main id="main">
+  <main id="top">
     <!-- ====================================================================
-         Hero
+         Spread 1: Compact Cover + Dominant 3D Auto-Shuffle Deck + RTL Marquee
          ==================================================================== -->
-    <section id="top" class="hero">
-      <div class="container hero-grid">
-        <div class="hero-content">
-          <div class="trust-badge">
-            <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-              <path d="m9 12 2 2 4-4"></path>
-            </svg>
-            <span><strong>Officially on Google Play</strong> — Closed Testing · Public Release Soon</span>
-          </div>
-
-          <div class="hero-identity">
-            <img class="hero-app-icon" src="assets/app-icon-retina-tree-3d.png" alt="3D retinal vascular tree app icon for Ocular Imaging Investigations" width="72" height="72" fetchpriority="high">
-            <div>
-              <div class="hero-kicker">Android Educational Reference</div>
-              <div class="hero-platform">Built for ophthalmologists &amp; trainees</div>
+    <section class="cover" aria-labelledby="cover-title">
+      <div class="wrap">
+        <div class="cover-grid">
+          <div class="cover-copy">
+            <div class="cover-head">
+              <div class="folio-kicker">Offline Android Atlas · Closed Testing</div>
+              <h1 id="cover-title">Ocular Imaging Investigations</h1>
             </div>
-          </div>
 
-          <h1>Ocular Imaging Investigations</h1>
+            <div class="cover-compact-foot">
+              <div class="ledger-strip" aria-label="Atlas content numbers">
+                <div class="ledger-cell">
+                  <div class="ledger-num ledger-num--accent">592</div>
+                  <div class="ledger-lbl">Atlas cases</div>
+                </div>
+                <div class="ledger-cell">
+                  <div class="ledger-num">1,551</div>
+                  <div class="ledger-lbl">Images</div>
+                </div>
+                <div class="ledger-cell">
+                  <div class="ledger-num">719</div>
+                  <div class="ledger-lbl">Modalities</div>
+                </div>
+                <div class="ledger-cell">
+                  <div class="ledger-num">170</div>
+                  <div class="ledger-lbl">OSCE &amp; Viva</div>
+                </div>
+              </div>
 
-          <div class="hero-arabic" dir="rtl" lang="ar">
-            <span class="hero-arabic-diamond" aria-hidden="true"></span>
-            <p>تطبيق تعليمي لدراسة تصوير العين: أطلس حالات حقيقية واختبارات تفاعلية — بالكامل دون اتصال بالإنترنت</p>
-          </div>
+              <div class="cover-actions">
+                <a class="btn-join" href="#join">
+                  <span>Join Google Play Closed Test</span>
+                  <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <line x1="12" y1="5" x2="12" y2="19"></line>
+                    <polyline points="19 12 12 19 5 12"></polyline>
+                  </svg>
+                </a>
 
-          <p class="hero-lead">
-            A calm, completely offline visual atlas and examination workbook for studying ocular imaging — uniting 592 Spot Diagnosis cases, four core imaging modalities, 95 OSCE cases, and 75 timed Viva stations on Android.
-          </p>
+                <div class="play-trust-badge" aria-label="Officially available via Google Play">
+                  <svg class="play-prism" viewBox="0 0 24 24" aria-hidden="true">
+                    <path d="M3.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l.1.1 9.2-9.2v-.2L3.7 2.3l-.1.1z" fill="#15665A"></path>
+                    <path d="M16 15.4l-3.1-3.1v-.2l3.1-3.1.1.1 3.6 2.1c1 .6 1 1.6 0 2.2l-3.6 2-.1 0z" fill="#D69B33"></path>
+                    <path d="M16.1 15.3L12.9 12 3.6 21.3c.3.4.9.4 1.6 0l10.9-6z" fill="#B65128"></path>
+                    <path d="M16.1 8.7L5.2 2.5c-.7-.4-1.3-.3-1.6.1L12.9 12l3.2-3.3z" fill="#2D7349"></path>
+                  </svg>
+                  <div class="play-trust-text">
+                    <span class="play-trust-en">Google Play · Closed Track</span>
+                    <span class="play-trust-ar" dir="rtl" lang="ar">متاح رسمياً عبر <bdi dir="ltr">Google Play</bdi></span>
+                  </div>
+                </div>
+              </div>
 
-          <div class="hero-actions">
-            <a class="btn btn--primary" href="#join">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 3v12"></path>
-                <path d="m7 10 5 5 5-5"></path>
-                <path d="M5 21h14"></path>
-              </svg>
-              Join the Closed Test
-            </a>
-            <a class="btn btn--secondary" href="#screenshots">Preview App Screens</a>
-          </div>
-
-          <div class="hero-trust-note">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-              <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-              <path d="m9 12 2 2 4-4"></path>
-            </svg>
-            <div>
-              <p><strong>Distributed safely through Google Play</strong> — no APK downloads, no third-party installers. Currently in closed testing; public release soon.</p>
-              <p class="hero-trust-ar" dir="rtl" lang="ar">متاح رسمياً عبر <bdi dir="ltr">Google Play</bdi></p>
-            </div>
-          </div>
-
-          <div class="hero-facts" aria-label="Core app guarantees">
-            <span class="hero-fact">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M2 2l20 20"></path>
-                <path d="M8.5 16.5a5 5 0 0 1 7 0"></path>
-                <path d="M2 8.82a15 15 0 0 1 4.17-2.65"></path>
-                <path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"></path>
-                <path d="M16.85 11.25a10 10 0 0 1 2.22 1.68"></path>
-                <path d="M5 13a10 10 0 0 1 5.24-2.76"></path>
-                <line x1="12" y1="20" x2="12.01" y2="20"></line>
-              </svg>
-              100% Offline
-            </span>
-            <span class="hero-fact">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <circle cx="12" cy="12" r="9"></circle>
-                <line x1="4.93" y1="4.93" x2="19.07" y2="19.07"></line>
-              </svg>
-              No Ads
-            </span>
-            <span class="hero-fact">
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                <path d="m9 12 2 2 4-4"></path>
-              </svg>
-              No Account Required
-            </span>
-          </div>
-        </div>
-
-        <div class="hero-visual">
-          <div class="hero-visual-stage">
-            <div class="hero-halo" aria-hidden="true"></div>
-
-            <div class="phone-frame">
-              <div class="phone-screen">
-                <img id="hero-phone-img" src="assets/01-home.png" alt="Ocular Imaging Investigations home screen showing Clinical Atlas, Imaging Modalities, and Exam Preparation" width="1080" height="1920" fetchpriority="high">
+              <div class="cover-facts">
+                <span>100% offline</span>
+                <span>No ads</span>
+                <span>No account</span>
+                <span>7 study sections</span>
               </div>
             </div>
           </div>
 
-          <div class="hero-switcher" role="group" aria-label="Preview key app screens">
-            <button type="button" class="hero-switch-btn" data-hero-src="assets/01-home.png" data-hero-alt="Ocular Imaging Investigations home dashboard with all seven modules" data-hero-caption="Home dashboard — all 7 sections and daily study resume" aria-pressed="true">Home</button>
-            <button type="button" class="hero-switch-btn" data-hero-src="assets/02-atlas-locked.png" data-hero-alt="Spot Diagnosis test mode with diagnosis locked until revealed" data-hero-caption="Spot Diagnosis — diagnosis stays locked until you tap Reveal" aria-pressed="false">Spot Mode</button>
-            <button type="button" class="hero-switch-btn" data-hero-src="assets/04-oct-viewer.png" data-hero-alt="Retinal OCT viewer with macular findings and clinical pearl" data-hero-caption="Retinal OCT viewer — clinical pearls and 4-step reading guide" aria-pressed="false">OCT Viewer</button>
+          <!-- Hero 3D Auto-Shuffled Card Deck (All 7 Sections + Home) -->
+          <div class="stage-3d-wrap">
+            <div class="stage-3d" id="stage-3d" aria-label="Auto-shuffling 3D preview deck of all seven app sections">
+              <div class="stage-plate-ring" aria-hidden="true"></div>
+
+              <img class="medallion-3d" src="assets/app-icon-retina-tree-3d-foreground.png" alt="3D retinal vascular tree medallion" width="104" height="104">
+
+              <div class="shuffle-deck" id="shuffle-deck" role="region" aria-roledescription="carousel" aria-label="Seven sections screenshot stack">
+                <article class="deck-card" data-deck-idx="0" data-depth="0" data-label="Home · 7 Sections">
+                  <div class="deck-card-inner">
+                    <button type="button" class="deck-zoom-btn" data-shot="0" aria-label="Zoom Home Dashboard screenshot">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                    </button>
+                    <img src="assets/01-home.png" alt="Ocular Imaging Investigations home screen showing all seven sections" width="1080" height="1920">
+                    <div class="deck-card-badge">
+                      <div>
+                        <div class="deck-card-title">Home Dashboard</div>
+                        <span class="deck-card-sub">All 7 study sections</span>
+                      </div>
+                      <span class="deck-card-kind deck-card-kind--real">Real</span>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="deck-card" data-deck-idx="1" data-depth="1" data-label="Eye Atlas · 592 cases">
+                  <div class="deck-card-inner">
+                    <button type="button" class="deck-zoom-btn" data-shot="1" aria-label="Zoom Eye Atlas Spot Mode screenshot">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                    </button>
+                    <img src="assets/02-atlas-locked.png" alt="Eye Atlas Spot Mode with locked diagnosis" width="1080" height="1920">
+                    <div class="deck-card-badge">
+                      <div>
+                        <div class="deck-card-title">Eye Atlas</div>
+                        <span class="deck-card-sub">592 cases · 1,551 images</span>
+                      </div>
+                      <span class="deck-card-kind deck-card-kind--real">Real</span>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="deck-card" data-deck-idx="2" data-depth="2" data-label="Retinal OCT · 287 figs">
+                  <div class="deck-card-inner">
+                    <button type="button" class="deck-zoom-btn" data-shot="4" aria-label="Zoom Retinal OCT screenshot">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                    </button>
+                    <img src="assets/04-oct-viewer.png" alt="Retinal OCT viewer showing Macular Telangiectasia" width="1080" height="1920">
+                    <div class="deck-card-badge">
+                      <div>
+                        <div class="deck-card-title">Retinal OCT</div>
+                        <span class="deck-card-sub">287 figures · 64 chapters</span>
+                      </div>
+                      <span class="deck-card-kind deck-card-kind--real">Real</span>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="deck-card" data-deck-idx="3" data-depth="3" data-label="Ultrasound · 279 figs">
+                  <div class="deck-card-inner">
+                    <button type="button" class="deck-zoom-btn" data-shot="3" aria-label="Zoom Ocular Ultrasound mockup">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                    </button>
+                    <img src="assets/mock-ultrasound.png" alt="Ocular Ultrasound screen showing choroidal melanoma B-scan" width="720" height="1280">
+                    <div class="deck-card-badge">
+                      <div>
+                        <div class="deck-card-title">Ocular Ultrasound</div>
+                        <span class="deck-card-sub">279 figures · B-scan, UBM</span>
+                      </div>
+                      <span class="deck-card-kind">Mockup</span>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="deck-card" data-deck-idx="4" data-depth="4" data-label="Orbital CT/MRI · 109 figs">
+                  <div class="deck-card-inner">
+                    <button type="button" class="deck-zoom-btn" data-shot="5" aria-label="Zoom Orbital CT/MRI mockup">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                    </button>
+                    <img src="assets/mock-orbital.png" alt="Orbital CT/MRI screen showing optic nerve glioma MRI" width="720" height="1280">
+                    <div class="deck-card-badge">
+                      <div>
+                        <div class="deck-card-title">Orbital CT / MRI</div>
+                        <span class="deck-card-sub">109 figures · 50 chapters</span>
+                      </div>
+                      <span class="deck-card-kind">Mockup</span>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="deck-card" data-deck-idx="5" data-depth="5" data-label="Visual Field · 44 figs">
+                  <div class="deck-card-inner">
+                    <button type="button" class="deck-zoom-btn" data-shot="6" aria-label="Zoom Visual Field mockup">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                    </button>
+                    <img src="assets/mock-visual-field.png" alt="Visual Field screen showing Humphrey 24-2 printout" width="720" height="1280">
+                    <div class="deck-card-badge">
+                      <div>
+                        <div class="deck-card-title">Visual Field</div>
+                        <span class="deck-card-sub">44 figures · Humphrey 24-2</span>
+                      </div>
+                      <span class="deck-card-kind">Mockup</span>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="deck-card" data-deck-idx="6" data-depth="6" data-label="OSCE Cases · 95 cases">
+                  <div class="deck-card-inner">
+                    <button type="button" class="deck-zoom-btn" data-shot="7" aria-label="Zoom OSCE Cases mockup">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                    </button>
+                    <img src="assets/mock-osce.png" alt="OSCE Cases screen showing retina detachment stem" width="720" height="1280">
+                    <div class="deck-card-badge">
+                      <div>
+                        <div class="deck-card-title">OSCE Cases</div>
+                        <span class="deck-card-sub">95 cases · Checklists</span>
+                      </div>
+                      <span class="deck-card-kind">Mockup</span>
+                    </div>
+                  </div>
+                </article>
+
+                <article class="deck-card" data-deck-idx="7" data-depth="7" data-label="Viva Stations · 75 drills">
+                  <div class="deck-card-inner">
+                    <button type="button" class="deck-zoom-btn" data-shot="8" aria-label="Zoom Viva Stations mockup">
+                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 3 21 3 21 9"></polyline><polyline points="9 21 3 21 3 15"></polyline><line x1="21" y1="3" x2="14" y2="10"></line><line x1="3" y1="21" x2="10" y2="14"></line></svg>
+                    </button>
+                    <img src="assets/mock-viva.png" alt="Viva Station screen showing HSV dendritic ulcer 5-min drill" width="720" height="1280">
+                    <div class="deck-card-badge">
+                      <div>
+                        <div class="deck-card-title">Viva Stations</div>
+                        <span class="deck-card-sub">75 stations · 5-min drills</span>
+                      </div>
+                      <span class="deck-card-kind">Mockup</span>
+                    </div>
+                  </div>
+                </article>
+              </div>
+            </div>
+
+            <div class="deck-controls" aria-label="Screenshot deck controls">
+              <button type="button" class="deck-nav-btn" id="deck-prev" aria-label="Previous section card">&lsaquo;</button>
+              <div class="deck-status-pill" aria-live="polite">
+                <span class="deck-status-count" id="deck-count">01 / 08</span>
+                <span class="deck-status-name" id="deck-name">Home · 7 Sections</span>
+                <span class="deck-progress" aria-hidden="true"><span class="deck-progress-bar is-running" id="deck-bar"></span></span>
+              </div>
+              <button type="button" class="deck-nav-btn" id="deck-next" aria-label="Next section card">&rsaquo;</button>
+              <button type="button" class="deck-pause-btn" id="deck-pause" aria-pressed="false">Pause</button>
+            </div>
+            <p class="deck-hint">Tap or swipe deck to shuffle · Auto-cycles all 7 sections</p>
           </div>
-          <p id="hero-screen-caption" class="hero-screen-caption">Home dashboard — all 7 sections and daily study resume</p>
+        </div>
+
+        <!-- RTL Auto-Loop Arabic Cards Marquee -->
+        <div class="ar-marquee-section">
+          <div class="ar-marquee-shell" id="ar-marquee" dir="rtl" aria-label="بطاقات وصف التطبيق باللغة العربية">
+            <div class="ar-marquee-track">
+              <div class="ar-marquee-group" lang="ar">
+                <span class="ar-card"><span class="ar-card-dot" aria-hidden="true"></span>تطبيق تعليمي لدراسة تصوير العين دون اتصال بالإنترنت</span>
+                <span class="ar-card ar-card--teal"><span class="ar-card-dot" aria-hidden="true"></span>متاح رسمياً عبر <bdi dir="ltr">Google Play</bdi> (الاختبار المغلق)</span>
+                <span class="ar-card ar-card--amber"><span class="ar-card-dot" aria-hidden="true"></span>أطلس 592 حالة حقيقية و1,551 صورة سريرية</span>
+                <span class="ar-card ar-card--teal"><span class="ar-card-dot" aria-hidden="true"></span>18 فصلاً مع وضع الاختبار الذاتي <bdi dir="ltr">Spot Mode</bdi></span>
+                <span class="ar-card"><span class="ar-card-dot" aria-hidden="true"></span>الموجات فوق الصوتية: 279 لوحة <bdi dir="ltr">B-scan</bdi> و<bdi dir="ltr">UBM</bdi></span>
+                <span class="ar-card ar-card--amber"><span class="ar-card-dot" aria-hidden="true"></span>تصوير <bdi dir="ltr">OCT</bdi> للشبكية: 287 لوحة و64 فصلاً</span>
+                <span class="ar-card ar-card--slate"><span class="ar-card-dot" aria-hidden="true"></span>أشعة الحجاج <bdi dir="ltr">CT/MRI</bdi>: 109 لوحات و50 فصلاً</span>
+                <span class="ar-card ar-card--plum"><span class="ar-card-dot" aria-hidden="true"></span>مجال الإبصار: 44 لوحة مع مؤشرات الموثوقية</span>
+                <span class="ar-card ar-card--sage"><span class="ar-card-dot" aria-hidden="true"></span>95 حالة <bdi dir="ltr">OSCE</bdi> و75 محطة <bdi dir="ltr">Viva</bdi> بلا إعلانات أو حساب</span>
+              </div>
+              <div class="ar-marquee-group" lang="ar" aria-hidden="true">
+                <span class="ar-card"><span class="ar-card-dot"></span>تطبيق تعليمي لدراسة تصوير العين دون اتصال بالإنترنت</span>
+                <span class="ar-card ar-card--teal"><span class="ar-card-dot"></span>متاح رسمياً عبر <bdi dir="ltr">Google Play</bdi> (الاختبار المغلق)</span>
+                <span class="ar-card ar-card--amber"><span class="ar-card-dot"></span>أطلس 592 حالة حقيقية و1,551 صورة سريرية</span>
+                <span class="ar-card ar-card--teal"><span class="ar-card-dot"></span>18 فصلاً مع وضع الاختبار الذاتي <bdi dir="ltr">Spot Mode</bdi></span>
+                <span class="ar-card"><span class="ar-card-dot"></span>الموجات فوق الصوتية: 279 لوحة <bdi dir="ltr">B-scan</bdi> و<bdi dir="ltr">UBM</bdi></span>
+                <span class="ar-card ar-card--amber"><span class="ar-card-dot"></span>تصوير <bdi dir="ltr">OCT</bdi> للشبكية: 287 لوحة و64 فصلاً</span>
+                <span class="ar-card ar-card--slate"><span class="ar-card-dot"></span>أشعة الحجاج <bdi dir="ltr">CT/MRI</bdi>: 109 لوحات و50 فصلاً</span>
+                <span class="ar-card ar-card--plum"><span class="ar-card-dot"></span>مجال الإبصار: 44 لوحة مع مؤشرات الموثوقية</span>
+                <span class="ar-card ar-card--sage"><span class="ar-card-dot"></span>95 حالة <bdi dir="ltr">OSCE</bdi> و75 محطة <bdi dir="ltr">Viva</bdi> بلا إعلانات أو حساب</span>
+              </div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
 
     <!-- ====================================================================
-         Short Intro & At-a-Glance Metrics
+         Spread 2: Closed-Test Access Slip (Top Third of Page)
          ==================================================================== -->
-    <section class="intro-band" aria-labelledby="intro-heading">
-      <div class="container intro-layout">
-        <div class="intro-copy">
-          <div class="eyebrow">Why This App Exists</div>
-          <h2 id="intro-heading">Focused ophthalmic imaging study, built like a clinical monograph.</h2>
-          <p>
-            Ophthalmology trainees spend years stitching together pattern recognition across slit-lamp photographs, B-scan ultrasound, orbital CT and MRI, macular OCT, and Humphrey visual fields — often between clinics, on call, or preparing for high-stakes OSCE and Viva examinations.
-          </p>
-          <p>
-            <strong>Ocular Imaging Investigations</strong> gathers seven structured sections into one quiet, warm-toned Android workspace. Everything stays on your device, loads instantaneously without a signal, and lets you switch effortlessly between reading in Study Mode and testing recall in Spot Diagnosis mode.
-          </p>
-        </div>
+    <section id="join" class="join-spread" aria-labelledby="join-heading">
+      <div class="wrap">
+        <div class="join-folio">
+          <img class="join-layers-3d" src="assets/app-icon-layers-3d-foreground.png" alt="" aria-hidden="true" width="98" height="98">
 
-        <div class="metrics-ledger" aria-label="Content overview by numbers">
-          <div class="metric-cell">
-            <div class="metric-value metric-value--accent">592</div>
-            <div class="metric-label">Spot Diagnosis Cases</div>
-            <div class="metric-sub">1,551 real images · 18 chapters</div>
-          </div>
-          <div class="metric-cell">
-            <div class="metric-value">719</div>
-            <div class="metric-label">Modality Figures</div>
-            <div class="metric-sub">Ultrasound, CT/MRI, OCT, VF</div>
-          </div>
-          <div class="metric-cell">
-            <div class="metric-value">170</div>
-            <div class="metric-label">Exam Prep Stations</div>
-            <div class="metric-sub">95 OSCE cases · 75 Viva stations</div>
-          </div>
-          <div class="metric-cell">
-            <div class="metric-value">7</div>
-            <div class="metric-label">Integrated Sections</div>
-            <div class="metric-sub">100% offline · zero ads</div>
-          </div>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         Seven Section Cards
-         ==================================================================== -->
-    <section id="modules" class="section" aria-labelledby="modules-heading">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">Curriculum Architecture</div>
-          <h2 id="modules-heading">Seven sections covering atlas, imaging modalities, and exams.</h2>
-          <p>
-            Every section is organized by anatomical chapter or exam format, with chapter progress tracking, bookmarking, and instant cross-section search.
-          </p>
-        </div>
-
-        <!-- Group 1: Featured Clinical Atlas (Card 1 of 7) -->
-        <div class="group-label">
-          <h3>Clinical Atlas</h3>
-          <span>Core Visual Pattern Recognition</span>
-        </div>
-
-        <article class="module-card module-card--featured">
-          <div class="featured-inner">
-            <div>
-              <div class="module-top">
-                <span class="module-icon icon--teal" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
-                    <circle cx="12" cy="12" r="3"></circle>
-                  </svg>
-                </span>
-                <span class="module-index">01 / 07</span>
-              </div>
-              <h4>Eye Atlas</h4>
-              <p class="module-desc">
-                A comprehensive multi-panel ophthalmic image bank organized across 18 subspecialty chapters. Switch between open <strong>Study Mode</strong> and active <strong>Spot Diagnosis</strong> testing — examine each clinical panel first, commit to your differential, then tap to reveal the diagnosis and panel-by-panel findings.
-              </p>
-              <div class="stat-chips">
-                <span class="stat-chip"><strong>592</strong> Spot Diagnosis cases</span>
-                <span class="stat-chip"><strong>1,551</strong> real images</span>
-                <span class="stat-chip"><strong>18</strong> chapters</span>
-              </div>
-            </div>
-
-            <div class="featured-stats" aria-label="Eye Atlas numbers">
-              <div class="featured-stat">
-                <strong>592</strong>
-                <span>Cases</span>
-              </div>
-              <div class="featured-stat">
-                <strong>1,551</strong>
-                <span>Real Images</span>
-              </div>
-              <div class="featured-stat">
-                <strong>18</strong>
-                <span>Chapters</span>
-              </div>
-            </div>
-          </div>
-        </article>
-
-        <!-- Group 2: Four Imaging Modalities (Cards 2–5 of 7) -->
-        <div class="group-label">
-          <h3>Imaging Modalities</h3>
-          <span>719 Structured Figures</span>
-        </div>
-
-        <div class="modules-grid-4">
-          <!-- Card 2: Ocular Ultrasound -->
-          <article class="module-card">
-            <div>
-              <div class="module-top">
-                <span class="module-icon icon--terracotta" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="6" cy="12" r="2"></circle>
-                    <path d="M11 8.5a5 5 0 0 1 0 7"></path>
-                    <path d="M15 5.5a9.5 9.5 0 0 1 0 13"></path>
-                    <path d="M19 3a13 13 0 0 1 0 18"></path>
-                  </svg>
-                </span>
-                <span class="module-index">02 / 07</span>
-              </div>
-              <h4>Ocular Ultrasound</h4>
-              <p class="module-desc">
-                Systematic B-scan, ultrasound biomicroscopy (UBM), and Doppler sonography covering retinal detachment, vitreous hemorrhage, choroidal lesions, and anterior segment pathology.
-              </p>
-            </div>
-            <div>
-              <div class="stat-chips">
-                <span class="stat-chip"><strong>279</strong> figures</span>
-                <span class="stat-chip">B-scan · UBM · Doppler</span>
-              </div>
-              <div class="module-bar" aria-hidden="true"><span style="width:76%;background:var(--terracotta);"></span></div>
-            </div>
-          </article>
-
-          <!-- Card 3: Orbital Imaging CT/MRI -->
-          <article class="module-card">
-            <div>
-              <div class="module-top">
-                <span class="module-icon icon--slate" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="8"></circle>
-                    <circle cx="12" cy="12" r="3"></circle>
-                    <line x1="12" y1="2" x2="12" y2="5"></line>
-                    <line x1="12" y1="19" x2="12" y2="22"></line>
-                    <line x1="2" y1="12" x2="5" y2="12"></line>
-                    <line x1="19" y1="12" x2="22" y2="12"></line>
-                  </svg>
-                </span>
-                <span class="module-index">03 / 07</span>
-              </div>
-              <h4>Orbital Imaging CT/MRI</h4>
-              <p class="module-desc">
-                Cross-sectional orbital and neuro-ophthalmic radiology spanning thyroid eye disease, orbital trauma, optic nerve tumors, vascular anomalies, and inflammatory syndromes.
-              </p>
-            </div>
-            <div>
-              <div class="stat-chips">
-                <span class="stat-chip"><strong>50</strong> chapters</span>
-                <span class="stat-chip"><strong>345</strong> images</span>
-                <span class="stat-chip"><strong>109</strong> figures</span>
-              </div>
-              <div class="module-bar" aria-hidden="true"><span style="width:68%;background:var(--slate);"></span></div>
-            </div>
-          </article>
-
-          <!-- Card 4: Retinal OCT -->
-          <article class="module-card">
-            <div>
-              <div class="module-top">
-                <span class="module-icon icon--amber" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M3 8c3-2 6 2 9 0s6 2 9 0"></path>
-                    <path d="M3 13c3-2 6 2 9 0s6 2 9 0"></path>
-                    <path d="M3 18c3-2 6 2 9 0s6 2 9 0"></path>
-                  </svg>
-                </span>
-                <span class="module-index">04 / 07</span>
-              </div>
-              <h4>Retinal OCT</h4>
-              <p class="module-desc">
-                Layer-by-layer OCT, OCT angiography, and fundus correlation with concise clinical pearls and 4-step structured reading guides for macular and vitreoretinal disease.
-              </p>
-            </div>
-            <div>
-              <div class="stat-chips">
-                <span class="stat-chip"><strong>64</strong> chapters</span>
-                <span class="stat-chip"><strong>287</strong> figures</span>
-                <span class="stat-chip">OCT · OCTA · Fundus</span>
-              </div>
-              <div class="module-bar" aria-hidden="true"><span style="width:84%;background:var(--amber);"></span></div>
-            </div>
-          </article>
-
-          <!-- Card 5: Visual Field Humphrey -->
-          <article class="module-card">
-            <div>
-              <div class="module-top">
-                <span class="module-icon icon--plum" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="9"></circle>
-                    <line x1="12" y1="3" x2="12" y2="21"></line>
-                    <line x1="3" y1="12" x2="21" y2="12"></line>
-                    <circle cx="15.5" cy="8.5" r="1.2" fill="currentColor"></circle>
-                  </svg>
-                </span>
-                <span class="module-index">05 / 07</span>
-              </div>
-              <h4>Visual Field Humphrey</h4>
-              <p class="module-desc">
-                Automated perimetry interpretation pairing Humphrey printouts with visual pathway localization — from glaucomatous arcuate defects to chiasmal and retrochiasmal lesions.
-              </p>
-            </div>
-            <div>
-              <div class="stat-chips">
-                <span class="stat-chip"><strong>44</strong> figures</span>
-                <span class="stat-chip">Humphrey · Path Map</span>
-              </div>
-              <div class="module-bar" aria-hidden="true"><span style="width:60%;background:var(--plum);"></span></div>
-            </div>
-          </article>
-        </div>
-
-        <!-- Group 3: Exam Preparation (Cards 6–7 of 7) -->
-        <div class="group-label">
-          <h3>Exam Preparation</h3>
-          <span>OSCE &amp; Viva Practice</span>
-        </div>
-
-        <div class="modules-grid-2">
-          <!-- Card 6: OSCE Cases -->
-          <article class="module-card module-card--osce">
-            <div>
-              <div class="module-top">
-                <span class="module-icon icon--sage" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <rect x="8" y="2" width="8" height="4" rx="1"></rect>
-                    <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"></path>
-                    <path d="m9 14 2 2 4-4"></path>
-                  </svg>
-                </span>
-                <span class="module-index">06 / 07</span>
-              </div>
-              <h4>OSCE Cases</h4>
-              <p class="module-desc">
-                Structured clinical examination scenarios modeled on postgraduate ophthalmology OSCE circuits, complete with due-for-review queues and concise scoring checkpoints.
-              </p>
-            </div>
-            <div class="stat-chips">
-              <span class="stat-chip"><strong>95</strong> OSCE cases</span>
-              <span class="stat-chip">Structured checklists</span>
-            </div>
-          </article>
-
-          <!-- Card 7: Viva Stations -->
-          <article class="module-card module-card--viva">
-            <div>
-              <div class="module-top">
-                <span class="module-icon icon--berry" aria-hidden="true">
-                  <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="13" r="8"></circle>
-                    <path d="M12 9v4l2.5 1.5"></path>
-                    <path d="M9 2h6"></path>
-                    <path d="M12 2v3"></path>
-                  </svg>
-                </span>
-                <span class="module-index">07 / 07</span>
-              </div>
-              <h4>Viva Stations</h4>
-              <p class="module-desc">
-                Focused 5-minute timed oral-exam stations built to sharpen clinical presentation, differential ordering, and imaging-based management under exam pressure.
-              </p>
-            </div>
-            <div class="stat-chips">
-              <span class="stat-chip"><strong>75</strong> Viva stations</span>
-              <span class="stat-chip">Timed 5m drills</span>
-            </div>
-          </article>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         Features + Interactive Spot Mode Reveal Showcase
-         ==================================================================== -->
-    <section id="features" class="section section--sand" aria-labelledby="features-heading">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">Designed for Real Study Habits</div>
-          <h2 id="features-heading">Everything stays offline, searchable, and free of distractions.</h2>
-          <p>
-            No streaming delays, no logins, and no pop-ups interrupting a case review. Built to feel fast on any Android handset, whether in clinic or on a flight.
-          </p>
-        </div>
-
-        <div class="features-layout">
-          <div class="feature-list">
-            <article class="feature-card">
-              <span class="feature-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <circle cx="11" cy="11" r="7"></circle>
-                  <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-                </svg>
-              </span>
-              <div>
-                <h3>Smart Cross-Section Search</h3>
-                <p>Look up any pathology, sign, or anatomical term once to surface matching cases across the Eye Atlas, all four imaging modalities, OSCEs, and Viva stations.</p>
-              </div>
-            </article>
-
-            <article class="feature-card">
-              <span class="feature-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <rect x="3" y="11" width="18" height="11" rx="2"></rect>
-                  <path d="M7 11V7a5 5 0 0 1 9.9-1"></path>
-                </svg>
-              </span>
-              <div>
-                <h3>Study Mode &amp; Spot Diagnosis Reveal</h3>
-                <p>Read openly in Study Mode or flip to Spot Mode to lock the diagnosis until you test yourself, then mark each case as <em>Got it</em> or <em>Review</em>.</p>
-              </div>
-            </article>
-
-            <article class="feature-card">
-              <span class="feature-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M2 2l20 20"></path>
-                  <path d="M8.5 16.5a5 5 0 0 1 7 0"></path>
-                  <path d="M5 13a10 10 0 0 1 5.24-2.76"></path>
-                  <path d="M10.66 5c4.01-.36 8.14.9 11.34 3.76"></path>
-                  <line x1="12" y1="20" x2="12.01" y2="20"></line>
-                </svg>
-              </span>
-              <div>
-                <h3>100% Offline Content</h3>
-                <p>All cases, clinical images, pearls, and reading guides are packaged locally — instant access in hospital wards, operating suites, and areas without Wi-Fi.</p>
-              </div>
-            </article>
-
-            <article class="feature-card">
-              <span class="feature-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                  <path d="m9 12 2 2 4-4"></path>
-                </svg>
-              </span>
-              <div>
-                <h3>No Ads, No Account</h3>
-                <p>Zero banners, zero trackers, and no sign-up walls. Open the app and resume your last chapter immediately with all study statistics stored privately on-device.</p>
-              </div>
-            </article>
-
-            <article class="feature-card">
-              <span class="feature-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"></polygon>
-                </svg>
-              </span>
-              <div>
-                <h3>Clinical Pearls &amp; 4-Step Guides</h3>
-                <p>Pinch-to-zoom multi-panel figures paired with concise high-yield clinical pearls and structured step-by-step image reading guides.</p>
-              </div>
-            </article>
-
-            <article class="feature-card">
-              <span class="feature-icon" aria-hidden="true">
-                <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                  <line x1="18" y1="20" x2="18" y2="10"></line>
-                  <line x1="12" y1="20" x2="12" y2="4"></line>
-                  <line x1="6" y1="20" x2="6" y2="14"></line>
-                </svg>
-              </span>
-              <div>
-                <h3>Module &amp; Chapter Progress</h3>
-                <p>Track studied figures, saved bookmarks, review-later queues, and chapter-by-chapter completion rates across every modality.</p>
-              </div>
-            </article>
-          </div>
-
-          <!-- Interactive Spot Diagnosis Reveal Demo using the two real Atlas screenshots -->
-          <aside class="spot-demo" aria-label="Interactive Spot Diagnosis mode preview">
-            <span class="spot-demo-badge">Interactive Preview</span>
-            <h3>Spot Diagnosis Mode</h3>
-            <p class="spot-demo-sub">
-              Tap below to preview how diagnoses stay locked until you are ready to reveal the findings.
-            </p>
-
-            <div class="spot-phone">
-              <div class="phone-screen">
-                <img id="spot-demo-img" src="assets/02-atlas-locked.png" alt="Spot Diagnosis screen showing clinical panel with diagnosis locked" width="1080" height="1920" loading="lazy">
-              </div>
-            </div>
-
-            <div class="spot-controls">
-              <button type="button" id="spot-toggle-btn" class="btn btn--teal btn--sm" aria-pressed="false">
-                <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7Z"></path>
-                  <circle cx="12" cy="12" r="3"></circle>
-                </svg>
-                <span>Reveal Diagnosis &amp; Findings</span>
-              </button>
-            </div>
-            <p id="spot-demo-caption" class="spot-caption">
-              Locked state — inspect each panel before revealing the answer.
-            </p>
-          </aside>
-        </div>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         Screenshots Gallery
-         ==================================================================== -->
-    <section id="screenshots" class="section" aria-labelledby="screenshots-heading">
-      <div class="container">
-        <div class="section-head">
-          <div class="eyebrow">Inside the Android App</div>
-          <h2 id="screenshots-heading">Warm, calm interfaces designed for long study sessions.</h2>
-          <p>
-            Select any screen below to inspect the actual Android interface up close — from the daily home dashboard to multi-panel OCT reading guides and chapter statistics.
-          </p>
-        </div>
-
-        <div class="gallery-grid">
-          <article class="shot-card">
-            <button type="button" class="shot-trigger" data-lightbox-index="0" aria-label="Enlarge Home Dashboard screenshot">
-              <div class="shot-bezel">
-                <div class="shot-screen">
-                  <img src="assets/01-home.png" alt="Home screen showing resume study card, Clinical Atlas, Imaging Modalities, and Exam Preparation" width="1080" height="1920" loading="lazy">
-                </div>
-              </div>
-              <div class="shot-step">01 · Home</div>
-              <h3>Unified Dashboard</h3>
-              <p>Resume your last figure, launch Spot Diagnosis, or jump straight into any modality or exam bank.</p>
-            </button>
-          </article>
-
-          <article class="shot-card">
-            <button type="button" class="shot-trigger" data-lightbox-index="1" aria-label="Enlarge Spot Diagnosis Locked screenshot">
-              <div class="shot-bezel">
-                <div class="shot-screen">
-                  <img src="assets/02-atlas-locked.png" alt="Eye Atlas Spot Mode with diagnosis hidden behind a reveal prompt" width="1080" height="1920" loading="lazy">
-                </div>
-              </div>
-              <div class="shot-step">02 · Spot Mode</div>
-              <h3>Locked Self-Test</h3>
-              <p>Switch panels cleanly and test your clinical recognition without premature spoiler text.</p>
-            </button>
-          </article>
-
-          <article class="shot-card">
-            <button type="button" class="shot-trigger" data-lightbox-index="2" aria-label="Enlarge Spot Diagnosis Revealed screenshot">
-              <div class="shot-bezel">
-                <div class="shot-screen">
-                  <img src="assets/03-atlas-revealed.png" alt="Eye Atlas Spot Mode after revealing diagnosis, panel findings, and Review or Got It actions" width="1080" height="1920" loading="lazy">
-                </div>
-              </div>
-              <div class="shot-step">03 · Reveal</div>
-              <h3>Panel-by-Panel Findings</h3>
-              <p>Reveal concise descriptions for every panel, then log the case for Review or mark Got It.</p>
-            </button>
-          </article>
-
-          <article class="shot-card">
-            <button type="button" class="shot-trigger" data-lightbox-index="3" aria-label="Enlarge Retinal OCT Viewer screenshot">
-              <div class="shot-bezel">
-                <div class="shot-screen">
-                  <img src="assets/04-oct-viewer.png" alt="Retinal OCT viewer displaying swipeable panels, diagnostic summary, clinical pearl, and 4-step reading guide" width="1080" height="1920" loading="lazy">
-                </div>
-              </div>
-              <div class="shot-step">04 · OCT Viewer</div>
-              <h3>Clinical Pearls &amp; Zoom</h3>
-              <p>Swipe panels, tap to zoom, and follow the 4-step reading guide alongside high-yield pearls.</p>
-            </button>
-          </article>
-
-          <article class="shot-card">
-            <button type="button" class="shot-trigger" data-lightbox-index="4" aria-label="Enlarge Progress Analytics screenshot">
-              <div class="shot-bezel">
-                <div class="shot-screen">
-                  <img src="assets/05-progress.png" alt="Progress screen with per-module completion ring, saved bookmarks, review queue, and chapter bars" width="1080" height="1920" loading="lazy">
-                </div>
-              </div>
-              <div class="shot-step">05 · Progress</div>
-              <h3>Chapter Mastery</h3>
-              <p>Monitor studied figures, bookmarked panels, review-later queues, and chapter progress on-device.</p>
-            </button>
-          </article>
-        </div>
-
-        <p class="gallery-hint">
-          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-            <circle cx="11" cy="11" r="8"></circle>
-            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
-            <line x1="11" y1="8" x2="11" y2="14"></line>
-            <line x1="8" y1="11" x2="14" y2="11"></line>
-          </svg>
-          Click or tap any screenshot to open the full-size viewer (use Left / Right arrows or Esc to navigate).
-        </p>
-      </div>
-    </section>
-
-    <!-- ====================================================================
-         Join the Closed Test
-         ==================================================================== -->
-    <section id="join" class="section" aria-labelledby="join-heading" style="padding-top: 20px;">
-      <div class="container">
-        <div class="join-card">
           <div class="join-grid">
-            <div>
-              <div class="join-eyebrow">
-                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-                  <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
-                  <path d="m9 12 2 2 4-4"></path>
-                </svg>
-                Officially on Google Play · Closed Testing · Public Release Soon
-              </div>
-              <h2 id="join-heading">Join the Android closed test.</h2>
-              <p class="join-lead">
-                <strong>Ocular Imaging Investigations</strong> is currently in closed testing on Google Play ahead of its public release. Ophthalmologists, residents, fellows, and medical trainees are welcome to join early, try the full offline library, and share feedback before launch.
-              </p>
-
-              <ol class="join-steps">
-                <li>
-                  <span class="step-num">1</span>
-                  <span><strong>Request a closed-test invite</strong> using the Google account email linked to Google Play on your Android phone or tablet.</span>
-                </li>
-                <li>
-                  <span class="step-num">2</span>
-                  <span><strong>Accept the official Google Play opt-in link</strong> once added to the closed testing track (no sideloaded APKs required).</span>
-                </li>
-                <li>
-                  <span class="step-num">3</span>
-                  <span><strong>Install &amp; study completely offline</strong> — zero ads, no separate app account, and seamless transition when public release goes live.</span>
-                </li>
-              </ol>
-            </div>
-
-            <div class="join-panel">
-              <div class="join-panel-head">
-                <img class="join-panel-icon" src="assets/app-icon-retina-tree-3d.png" alt="Ocular Imaging Investigations icon" width="48" height="48" loading="lazy">
-                <div>
-                  <h3>Closed Test Access Request</h3>
-                  <p>Android · Google Play Closed Track</p>
-                </div>
-              </div>
-
-              <form id="join-form" novalidate>
-                <div class="field">
-                  <label for="tester-role">Training Stage / Role</label>
-                  <select id="tester-role" name="role">
-                    <option value="Ophthalmology Resident / Trainee">Ophthalmology Resident / Trainee</option>
-                    <option value="Ophthalmology Fellow">Ophthalmology Fellow</option>
-                    <option value="Consultant / Attending Ophthalmologist">Consultant / Attending Ophthalmologist</option>
-                    <option value="Medical Student / Optometrist">Medical Student / Allied Eye Health</option>
-                  </select>
-                </div>
-
-                <div class="field">
-                  <label for="tester-email">Google Play Email Address</label>
-                  <input id="tester-email" name="email" type="email" autocomplete="email" placeholder="you@gmail.com" required>
-                </div>
-
-                <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
-                  <label for="tester-website">Website</label>
-                  <input id="tester-website" name="website" type="text" tabindex="-1" autocomplete="off">
-                </div>
-
-                <div class="join-submit-row">
-                  <button type="submit" class="btn btn--amber">Request Closed-Test Invite</button>
-                </div>
-
-                <div class="join-trust">
-                  <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <div class="join-copy">
+              <div class="join-badge-row">
+                <span class="join-pill">
+                  <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
                     <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path>
                     <path d="m9 12 2 2 4-4"></path>
                   </svg>
-                  <div>
-                    <p><strong>Distributed safely through Google Play</strong> — no APK downloads, no third-party installers. Currently in closed testing; public release soon.</p>
-                    <p class="join-trust-ar" dir="rtl" lang="ar">متاح رسمياً عبر <bdi dir="ltr">Google Play</bdi></p>
+                  Google Play Closed Test
+                </span>
+                <span class="join-ar-trust" dir="rtl" lang="ar">متاح رسمياً عبر <bdi dir="ltr">Google Play</bdi></span>
+              </div>
+
+              <h2 id="join-heading">Request closed-test access.</h2>
+
+              <ol class="join-steps">
+                <li><span class="step-idx">01.</span><span>Enter the Gmail address linked to Google Play on your Android device.</span></li>
+                <li><span class="step-idx">02.</span><span>Receive the official Google Play opt-in link — no APK sideloading.</span></li>
+                <li><span class="step-idx">03.</span><span>Install once and open all 7 sections offline with no account or ads.</span></li>
+              </ol>
+            </div>
+
+            <div class="join-form-box">
+              <form id="join-form" novalidate>
+                <div class="form-fields">
+                  <div class="field">
+                    <label for="tester-role">Training Stage / Role</label>
+                    <select id="tester-role" name="role">
+                      <option value="Ophthalmology Resident / Trainee">Ophthalmology Resident / Trainee</option>
+                      <option value="Ophthalmology Fellow">Ophthalmology Fellow</option>
+                      <option value="Consultant / Attending Ophthalmologist">Consultant / Attending Ophthalmologist</option>
+                      <option value="Medical Student / Optometrist">Medical Student / Allied Eye Health</option>
+                    </select>
                   </div>
+
+                  <div class="field">
+                    <label for="tester-email">Google Play Email</label>
+                    <input id="tester-email" name="email" type="email" autocomplete="email" placeholder="you@gmail.com" required>
+                  </div>
+
+                  <div aria-hidden="true" style="position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden;">
+                    <label for="tester-website">Website</label>
+                    <input id="tester-website" name="website" type="text" tabindex="-1" autocomplete="off">
+                  </div>
+
+                  <button type="submit" class="btn-submit">Request Closed-Test Invite</button>
                 </div>
 
-                <p class="join-note">
-                  Public Google Play release coming soon. Submitting saves your request directly — we will email you the official Google Play opt-in link once you are added.
+                <p class="form-foot">
+                  Official Google Play closed track only. Public Play Store release opens after closed testing completes.
                 </p>
 
                 <div id="join-feedback" class="join-feedback" role="status" aria-live="polite"></div>
@@ -2426,56 +2155,228 @@
         </div>
       </div>
     </section>
+
+    <!-- ====================================================================
+         Spread 3: Seven Floating Specimen Plates (All 7 Categories)
+         ==================================================================== -->
+    <section id="plates" class="plates-section" aria-labelledby="plates-heading">
+      <div class="wrap">
+        <div class="plates-head">
+          <div>
+            <div class="folio-kicker">Specimen Index · Tap Any Screen to Zoom</div>
+            <h2 id="plates-heading">All seven sections inside the app.</h2>
+          </div>
+          <div class="plates-sub">592 atlas cases · 719 modality figures · 170 exam stations</div>
+        </div>
+
+        <div class="plates-wall">
+          <!-- PLATE 01: Eye Atlas (Real Screenshots: Locked & Revealed) -->
+          <article class="plate-card plate--atlas">
+            <div class="plate-meta">
+              <span class="plate-num">Plate 01 · Clinical Atlas</span>
+              <span class="plate-kind plate-kind--real">App Screenshot</span>
+            </div>
+
+            <button type="button" class="plate-screen-btn" data-shot="1" id="atlas-plate-trigger" aria-label="Enlarge Eye Atlas screenshot">
+              <div class="plate-screen-frame">
+                <img id="atlas-plate-img" src="assets/02-atlas-locked.png" alt="Eye Atlas Spot Diagnosis screen" width="1080" height="1920" loading="lazy">
+              </div>
+            </button>
+
+            <div class="plate-body">
+              <h3>Eye Atlas</h3>
+              <span class="plate-count count--teal">592 cases · 1,551 images · 18 chapters</span>
+              <p class="plate-line">Multi-panel clinical photos with locked Spot Diagnosis self-test and open Study Mode.</p>
+              <div class="atlas-toggle-bar" role="group" aria-label="Toggle Eye Atlas locked or revealed screenshot">
+                <button type="button" class="atlas-mode-btn" data-atlas-state="locked" aria-pressed="true">Locked</button>
+                <button type="button" class="atlas-mode-btn" data-atlas-state="revealed" aria-pressed="false">Revealed</button>
+              </div>
+            </div>
+          </article>
+
+          <!-- PLATE 02: Ocular Ultrasound (App-styled preview with real B-scan figure) -->
+          <article class="plate-card plate--us">
+            <div class="plate-meta">
+              <span class="plate-num">Plate 02 · Modality</span>
+              <span class="plate-kind">Screen Mockup</span>
+            </div>
+
+            <button type="button" class="plate-screen-btn" data-shot="3" aria-label="Enlarge Ocular Ultrasound preview">
+              <div class="plate-screen-frame">
+                <img src="assets/mock-ultrasound.png" alt="Ocular Ultrasound screen showing choroidal melanoma B-scan and A-scan thumbnails" width="720" height="1280" loading="lazy">
+              </div>
+            </button>
+
+            <div class="plate-body">
+              <h3>Ocular Ultrasound</h3>
+              <span class="plate-count count--terracotta">279 figures · B-scan, UBM, Doppler</span>
+              <p class="plate-line">Transverse and longitudinal B-scan, UBM, and Doppler plates paired with A-scan cues.</p>
+            </div>
+          </article>
+
+          <!-- PLATE 03: Retinal OCT (Real Screenshot) -->
+          <article class="plate-card plate--oct">
+            <div class="plate-meta">
+              <span class="plate-num">Plate 03 · Modality</span>
+              <span class="plate-kind plate-kind--real">App Screenshot</span>
+            </div>
+
+            <button type="button" class="plate-screen-btn" data-shot="4" aria-label="Enlarge Retinal OCT screenshot">
+              <div class="plate-screen-frame">
+                <img src="assets/04-oct-viewer.png" alt="Retinal OCT viewer showing Macular Telangiectasia and 4-step reading guide" width="1080" height="1920" loading="lazy">
+              </div>
+            </button>
+
+            <div class="plate-body">
+              <h3>Retinal OCT</h3>
+              <span class="plate-count count--amber">287 figures · 64 chapters</span>
+              <p class="plate-line">OCT, OCTA, and fundus panels with clinical pearls and 4-step reading guides.</p>
+            </div>
+          </article>
+
+          <!-- PLATE 04: Orbital CT/MRI (App-styled preview with real MRI figure) -->
+          <article class="plate-card plate--orbital">
+            <div class="plate-meta">
+              <span class="plate-num">Plate 04 · Modality</span>
+              <span class="plate-kind">Screen Mockup</span>
+            </div>
+
+            <button type="button" class="plate-screen-btn" data-shot="5" aria-label="Enlarge Orbital CT/MRI preview">
+              <div class="plate-screen-frame">
+                <img src="assets/mock-orbital.png" alt="Orbital CT/MRI screen showing axial T1 MRI of right optic nerve glioma" width="720" height="1280" loading="lazy">
+              </div>
+            </button>
+
+            <div class="plate-body">
+              <h3>Orbital CT / MRI</h3>
+              <span class="plate-count count--slate">109 figures · 50 chapters</span>
+              <p class="plate-line">Axial and coronal orbital scans covering trauma, thyroid orbitopathy, and tumors.</p>
+            </div>
+          </article>
+
+          <!-- PLATE 05: Visual Field (App-styled preview with real Humphrey 24-2 printout) -->
+          <article class="plate-card plate--vf">
+            <div class="plate-meta">
+              <span class="plate-num">Plate 05 · Modality</span>
+              <span class="plate-kind">Screen Mockup</span>
+            </div>
+
+            <button type="button" class="plate-screen-btn" data-shot="6" aria-label="Enlarge Visual Field preview">
+              <div class="plate-screen-frame">
+                <img src="assets/mock-visual-field.png" alt="Visual Field screen showing Humphrey 24-2 paracentral scotoma printout" width="720" height="1280" loading="lazy">
+              </div>
+            </button>
+
+            <div class="plate-body">
+              <h3>Visual Field</h3>
+              <span class="plate-count count--plum">44 figures · Humphrey 24-2</span>
+              <p class="plate-line">Reliability indices, Pattern Deviation clusters, and visual pathway localization.</p>
+            </div>
+          </article>
+
+          <!-- PLATE 06: OSCE Cases (App-styled preview with real clinical fundus photo) -->
+          <article class="plate-card plate--osce">
+            <div class="plate-meta">
+              <span class="plate-num">Plate 06 · Exam Bank</span>
+              <span class="plate-kind">Screen Mockup</span>
+            </div>
+
+            <button type="button" class="plate-screen-btn" data-shot="7" aria-label="Enlarge OSCE Cases preview">
+              <div class="plate-screen-frame">
+                <img src="assets/mock-osce.png" alt="OSCE Retina case screen showing superior retinal detachment and examiner questions" width="720" height="1280" loading="lazy">
+              </div>
+            </button>
+
+            <div class="plate-body">
+              <h3>OSCE Cases</h3>
+              <span class="plate-count count--sage">95 cases · Structured checklists</span>
+              <p class="plate-line">Clinical stems with revealable examiner questions and daily due-for-review queues.</p>
+            </div>
+          </article>
+
+          <!-- PLATE 07: Viva Stations (App-styled preview with real HSV fluorescein photo) -->
+          <article class="plate-card plate--viva">
+            <div class="plate-meta">
+              <span class="plate-num">Plate 07 · Oral Exam</span>
+              <span class="plate-kind">Screen Mockup</span>
+            </div>
+
+            <button type="button" class="plate-screen-btn" data-shot="8" aria-label="Enlarge Viva Stations preview">
+              <div class="plate-screen-frame">
+                <img src="assets/mock-viva.png" alt="Viva Station screen showing HSV dendritic ulcer with 5-minute countdown and rubric checkpoints" width="720" height="1280" loading="lazy">
+              </div>
+            </button>
+
+            <div class="plate-body">
+              <h3>Viva Stations</h3>
+              <span class="plate-count count--berry">75 stations · Timed 5-min drills</span>
+              <p class="plate-line">Five-minute oral exam prompts with scoring rubrics and examiner cues.</p>
+            </div>
+          </article>
+        </div>
+
+        <!-- Compact On-Device Progress Companion Strip (Real Screenshot) -->
+        <div id="progress" class="progress-strip">
+          <button type="button" class="progress-thumb-btn" data-shot="9" aria-label="Enlarge Progress screen screenshot">
+            <img src="assets/05-progress.png" alt="Progress tab showing completion ring, bookmarks, review queue, and chapter bars" width="1080" height="1920" loading="lazy">
+          </button>
+
+          <div class="progress-copy">
+            <div class="folio-kicker" style="margin-bottom:6px;">Real App Screen · On-Device Tracking</div>
+            <h3>Chapter progress, bookmarks, and cross-section search.</h3>
+            <p>All figures, review queues, and search indexes stay stored locally on your phone — zero login, zero tracking, zero ads.</p>
+            <div class="progress-pills">
+              <span>Studied &amp; Review Queues</span>
+              <span>Offline Cross-Section Search</span>
+              <span>Pinch-to-Zoom Panels</span>
+            </div>
+          </div>
+
+          <a class="btn-join" href="#join">Join Closed Test</a>
+        </div>
+      </div>
+    </section>
   </main>
 
   <!-- ======================================================================
-       Footer
+       Footer Colophon
        ====================================================================== -->
-  <footer class="site-footer">
-    <div class="container footer-inner">
+  <footer class="colophon">
+    <div class="wrap colophon-inner">
       <div>
-        <div class="footer-brand">
-          <img src="assets/app-icon-retina-tree-3d.png" alt="Ocular Imaging Investigations icon" width="34" height="34" loading="lazy">
+        <div class="colophon-brand">
+          <img src="assets/app-icon-retina-tree-3d.png" alt="Ocular Imaging Investigations icon" width="28" height="28">
           <strong>Ocular Imaging Investigations</strong>
         </div>
-        <p class="footer-disclaimer">
-          Independent offline educational reference for ophthalmologists and ophthalmology trainees. Intended solely for medical education and exam preparation — not a diagnostic tool or a substitute for clinical judgment.
+        <p class="colophon-note">
+          Offline educational reference for ophthalmologists and ophthalmology trainees. For medical study and exam preparation only — not a diagnostic device.
         </p>
       </div>
 
-      <div class="footer-meta">
-        <span>Android · Closed Testing on Google Play · Public Release Soon</span>
-        <div class="footer-links">
-          <a href="#modules">7 Sections</a>
-          <a href="#features">Features</a>
-          <a href="#screenshots">Screenshots</a>
-          <a href="#join">Closed Test</a>
-        </div>
+      <div class="colophon-right">
+        <span dir="rtl" lang="ar" style="font-family:var(--arabic);color:var(--ink);">متاح رسمياً عبر <bdi dir="ltr">Google Play</bdi></span>
+        <a href="#join">Request Invite &uarr;</a>
       </div>
     </div>
   </footer>
 
   <!-- ======================================================================
-       Screenshot Lightbox Modal
+       Lightbox Modal
        ====================================================================== -->
-  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" aria-hidden="true">
-    <div class="lightbox-dialog">
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-labelledby="lb-title" aria-hidden="true">
+    <div class="lightbox-panel">
       <div class="lightbox-top">
-        <h3 id="lightbox-title" class="lightbox-title">Screenshot Preview</h3>
-        <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close screenshot viewer">&times;</button>
+        <h3 id="lb-title">Screen Preview</h3>
+        <button type="button" id="lb-close" class="lightbox-close" aria-label="Close preview">&times;</button>
       </div>
-      <div class="lightbox-stage">
-        <img id="lightbox-img" src="assets/01-home.png" alt="">
+      <div class="lightbox-body">
+        <img id="lb-img" src="assets/01-home.png" alt="">
       </div>
       <div class="lightbox-foot">
-        <p id="lightbox-caption" class="lightbox-caption"></p>
+        <p id="lb-caption"></p>
         <div class="lightbox-nav">
-          <button type="button" id="lightbox-prev" aria-label="Previous screenshot">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 18 9 12 15 6"></polyline></svg>
-          </button>
-          <button type="button" id="lightbox-next" aria-label="Next screenshot">
-            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 18 15 12 9 6"></polyline></svg>
-          </button>
+          <button type="button" id="lb-prev" aria-label="Previous screen">&lsaquo;</button>
+          <button type="button" id="lb-next" aria-label="Next screen">&rsaquo;</button>
         </div>
       </div>
     </div>
@@ -2485,150 +2386,297 @@
     (function () {
       "use strict";
 
-      /* 1. Mobile navigation drawer */
-      var menuToggle = document.querySelector(".menu-toggle");
-      var mobileNav = document.getElementById("mobile-nav");
-      if (menuToggle && mobileNav) {
-        menuToggle.addEventListener("click", function () {
-          var isOpen = mobileNav.classList.toggle("is-open");
-          menuToggle.setAttribute("aria-expanded", String(isOpen));
+      var reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      /* 1. Gentle 3D parallax tilt on the hero stage (desktop pointers only) */
+      var stage = document.getElementById("stage-3d");
+      if (stage && window.matchMedia("(pointer: fine)").matches && !reduceMotion) {
+        stage.addEventListener("pointermove", function (e) {
+          var rect = stage.getBoundingClientRect();
+          var nx = ((e.clientX - rect.left) / rect.width) - 0.5;
+          var ny = ((e.clientY - rect.top) / rect.height) - 0.5;
+          stage.style.setProperty("--ry", (nx * 9 - 1.5).toFixed(2) + "deg");
+          stage.style.setProperty("--rx", (-ny * 7 + 1.5).toFixed(2) + "deg");
         });
-        mobileNav.querySelectorAll("a").forEach(function (link) {
-          link.addEventListener("click", function () {
-            mobileNav.classList.remove("is-open");
-            menuToggle.setAttribute("aria-expanded", "false");
-          });
+        stage.addEventListener("pointerleave", function () {
+          stage.style.setProperty("--ry", "-2deg");
+          stage.style.setProperty("--rx", "1.5deg");
         });
       }
 
-      /* 2. Hero phone quick-screen switcher */
-      var heroImg = document.getElementById("hero-phone-img");
-      var heroCaption = document.getElementById("hero-screen-caption");
-      var heroBtns = document.querySelectorAll(".hero-switch-btn");
-      if (heroImg && heroBtns.length) {
-        heroBtns.forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            heroImg.src = btn.getAttribute("data-hero-src");
-            heroImg.alt = btn.getAttribute("data-hero-alt");
-            if (heroCaption) {
-              heroCaption.textContent = btn.getAttribute("data-hero-caption") || "";
+      /* 2. Hero 3D Auto-Shuffle Card Deck (All 7 sections + Home) */
+      var deck = document.getElementById("shuffle-deck");
+      var deckCards = deck ? Array.prototype.slice.call(deck.querySelectorAll(".deck-card")) : [];
+      var deckPrev = document.getElementById("deck-prev");
+      var deckNext = document.getElementById("deck-next");
+      var deckPause = document.getElementById("deck-pause");
+      var deckCount = document.getElementById("deck-count");
+      var deckName = document.getElementById("deck-name");
+      var deckBar = document.getElementById("deck-bar");
+
+      if (deck && deckCards.length) {
+        var totalCards = deckCards.length;
+        var frontIdx = 0;
+        var userPaused = reduceMotion;
+        var hoverPaused = false;
+        var shuffleTimer = null;
+        var exitTimer = null;
+        var dragStartX = null;
+        var dragDeltaX = 0;
+        var isDragging = false;
+        var SHUFFLE_MS = 3400;
+
+        function pad2(n) { return n < 10 ? "0" + n : String(n); }
+
+        function restartProgressBar() {
+          if (!deckBar) return;
+          deckBar.classList.remove("is-running");
+          void deckBar.offsetWidth;
+          if (!userPaused && !hoverPaused && !document.hidden) {
+            deckBar.classList.add("is-running");
+          }
+        }
+
+        function syncDeckUI() {
+          deckCards.forEach(function (card, idx) {
+            var depth = (idx - frontIdx + totalCards) % totalCards;
+            card.setAttribute("data-depth", String(depth));
+            card.style.removeProperty("--drag-x");
+            card.style.removeProperty("--drag-rot");
+          });
+          var active = deckCards[frontIdx];
+          if (deckCount) deckCount.textContent = pad2(frontIdx + 1) + " / " + pad2(totalCards);
+          if (deckName && active) deckName.textContent = active.getAttribute("data-label") || "";
+          if (deckPause) {
+            deckPause.setAttribute("aria-pressed", String(userPaused));
+            deckPause.textContent = userPaused ? "Play" : "Pause";
+          }
+        }
+
+        function scheduleNext() {
+          clearTimeout(shuffleTimer);
+          if (userPaused || hoverPaused || document.hidden || isDragging) {
+            if (deckBar) deckBar.classList.remove("is-running");
+            return;
+          }
+          restartProgressBar();
+          shuffleTimer = setTimeout(function () {
+            shuffleDeck(1);
+          }, SHUFFLE_MS);
+        }
+
+        function shuffleDeck(dir) {
+          var step = dir >= 0 ? 1 : -1;
+          var outgoing = deckCards[frontIdx];
+          frontIdx = (frontIdx + step + totalCards) % totalCards;
+          clearTimeout(exitTimer);
+          deckCards.forEach(function (c) {
+            c.classList.remove("is-exiting-next", "is-exiting-prev");
+          });
+          if (outgoing && !reduceMotion) {
+            outgoing.classList.add(step > 0 ? "is-exiting-next" : "is-exiting-prev");
+            exitTimer = setTimeout(function () {
+              outgoing.classList.remove("is-exiting-next", "is-exiting-prev");
+            }, 560);
+          }
+          syncDeckUI();
+          scheduleNext();
+        }
+
+        if (deckNext) deckNext.addEventListener("click", function () { shuffleDeck(1); });
+        if (deckPrev) deckPrev.addEventListener("click", function () { shuffleDeck(-1); });
+        if (deckPause) {
+          deckPause.addEventListener("click", function () {
+            userPaused = !userPaused;
+            syncDeckUI();
+            scheduleNext();
+          });
+        }
+
+        deck.addEventListener("pointerenter", function (e) {
+          if (e.pointerType === "mouse") {
+            hoverPaused = true;
+            scheduleNext();
+          }
+        });
+        deck.addEventListener("pointerleave", function (e) {
+          if (e.pointerType === "mouse") {
+            hoverPaused = false;
+            scheduleNext();
+          }
+        });
+
+        /* Pointer swipe / drag & tap-to-shuffle */
+        deck.addEventListener("pointerdown", function (e) {
+          if (e.target.closest(".deck-zoom-btn")) return;
+          dragStartX = e.clientX;
+          dragDeltaX = 0;
+          isDragging = true;
+          deck.classList.add("is-dragging");
+          clearTimeout(shuffleTimer);
+          if (deckBar) deckBar.classList.remove("is-running");
+          if (deck.setPointerCapture) {
+            try { deck.setPointerCapture(e.pointerId); } catch (_) {}
+          }
+        });
+
+        deck.addEventListener("pointermove", function (e) {
+          if (!isDragging || dragStartX === null) return;
+          dragDeltaX = e.clientX - dragStartX;
+          var activeCard = deckCards[frontIdx];
+          if (activeCard) {
+            var clamped = Math.max(-130, Math.min(130, dragDeltaX));
+            activeCard.style.setProperty("--drag-x", clamped.toFixed(1) + "px");
+            activeCard.style.setProperty("--drag-rot", (clamped * 0.08).toFixed(2) + "deg");
+          }
+        });
+
+        function finishDrag(e) {
+          if (!isDragging) return;
+          isDragging = false;
+          deck.classList.remove("is-dragging");
+          var dx = dragDeltaX;
+          dragStartX = null;
+          dragDeltaX = 0;
+          var activeCard = deckCards[frontIdx];
+          if (activeCard) {
+            activeCard.style.removeProperty("--drag-x");
+            activeCard.style.removeProperty("--drag-rot");
+          }
+          if (Math.abs(dx) > 42) {
+            shuffleDeck(dx < 0 ? 1 : -1);
+          } else {
+            var clickedCard = e.target.closest && e.target.closest(".deck-card");
+            if (clickedCard) {
+              var depth = parseInt(clickedCard.getAttribute("data-depth"), 10);
+              if (depth === 2) {
+                shuffleDeck(-1);
+                return;
+              }
             }
-            heroBtns.forEach(function (other) {
-              other.setAttribute("aria-pressed", String(other === btn));
+            shuffleDeck(1);
+          }
+        }
+
+        deck.addEventListener("pointerup", finishDrag);
+        deck.addEventListener("pointercancel", function () {
+          isDragging = false;
+          deck.classList.remove("is-dragging");
+          dragStartX = null;
+          dragDeltaX = 0;
+          syncDeckUI();
+          scheduleNext();
+        });
+
+        document.addEventListener("visibilitychange", scheduleNext);
+        syncDeckUI();
+        scheduleNext();
+      }
+
+      /* 2b. Touch pause/resume for the RTL Arabic auto-loop marquee */
+      var arMarquee = document.getElementById("ar-marquee");
+      if (arMarquee) {
+        var marqueeResumeTimer = null;
+        arMarquee.addEventListener("pointerdown", function () {
+          clearTimeout(marqueeResumeTimer);
+          arMarquee.classList.add("is-paused");
+        });
+        var resumeMarquee = function () {
+          clearTimeout(marqueeResumeTimer);
+          marqueeResumeTimer = setTimeout(function () {
+            arMarquee.classList.remove("is-paused");
+          }, 1200);
+        };
+        arMarquee.addEventListener("pointerup", resumeMarquee);
+        arMarquee.addEventListener("pointercancel", resumeMarquee);
+        arMarquee.addEventListener("pointerleave", resumeMarquee);
+      }
+
+      /* 3. Plate 01 Eye Atlas Locked <-> Revealed switch */
+      var atlasPlateImg = document.getElementById("atlas-plate-img");
+      var atlasPlateTrigger = document.getElementById("atlas-plate-trigger");
+      var atlasBtns = document.querySelectorAll(".atlas-mode-btn");
+      if (atlasPlateImg && atlasBtns.length) {
+        atlasBtns.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var isRev = btn.getAttribute("data-atlas-state") === "revealed";
+            atlasPlateImg.src = isRev ? "assets/03-atlas-revealed.png" : "assets/02-atlas-locked.png";
+            if (atlasPlateTrigger) {
+              atlasPlateTrigger.setAttribute("data-shot", isRev ? "2" : "1");
+            }
+            atlasBtns.forEach(function (b) {
+              b.setAttribute("aria-pressed", String(b === btn));
             });
           });
         });
       }
 
-      /* 3. Interactive Spot Diagnosis Locked <-> Revealed preview */
-      var spotImg = document.getElementById("spot-demo-img");
-      var spotBtn = document.getElementById("spot-toggle-btn");
-      var spotCaption = document.getElementById("spot-demo-caption");
-      if (spotImg && spotBtn && spotCaption) {
-        var isRevealed = false;
-        spotBtn.addEventListener("click", function () {
-          isRevealed = !isRevealed;
-          spotBtn.setAttribute("aria-pressed", String(isRevealed));
-          if (isRevealed) {
-            spotImg.src = "assets/03-atlas-revealed.png";
-            spotImg.alt = "Spot Diagnosis screen after revealing the diagnosis and panel findings";
-            spotBtn.querySelector("span").textContent = "Lock Diagnosis Again";
-            spotCaption.textContent = "Revealed state — compare each panel description, then tap Review or Got it.";
-          } else {
-            spotImg.src = "assets/02-atlas-locked.png";
-            spotImg.alt = "Spot Diagnosis screen showing clinical panel with diagnosis locked";
-            spotBtn.querySelector("span").textContent = "Reveal Diagnosis & Findings";
-            spotCaption.textContent = "Locked state — inspect each panel before revealing the answer.";
-          }
-        });
-      }
-
-      /* 4. Screenshot Gallery Lightbox */
+      /* 4. Lightbox across all real screenshots & 5 category mockups */
       var shots = [
-        {
-          src: "assets/01-home.png",
-          title: "01 · Home Dashboard",
-          caption: "Resume your last Retinal OCT chapter, jump into Clinical Atlas Spot Diagnosis, or browse all seven modules."
-        },
-        {
-          src: "assets/02-atlas-locked.png",
-          title: "02 · Spot Diagnosis (Locked)",
-          caption: "Inspect clinical panels B, C, and D while the diagnosis stays hidden until you choose to reveal."
-        },
-        {
-          src: "assets/03-atlas-revealed.png",
-          title: "03 · Spot Diagnosis (Revealed)",
-          caption: "Panel-by-panel diagnostic findings appear cleanly with one-tap Review, Got It, and Next Case controls."
-        },
-        {
-          src: "assets/04-oct-viewer.png",
-          title: "04 · Retinal OCT Viewer",
-          caption: "Swipeable OCT panels with pinch-to-zoom, diagnostic summary, Clinical Pearl card, and 4-step reading guide."
-        },
-        {
-          src: "assets/05-progress.png",
-          title: "05 · Progress & Chapter Mastery",
-          caption: "Track completion percentages by module, saved bookmarks, review-later queues, and chapter-level progress."
-        }
+        { src: "assets/01-home.png", title: "Home Dashboard (App Screenshot)", caption: "Resume Retinal OCT, open Eye Atlas, or jump to any of the 7 sections." },
+        { src: "assets/02-atlas-locked.png", title: "Eye Atlas · Spot Mode Locked (App Screenshot)", caption: "Inspect multi-panel clinical photos before revealing the diagnosis." },
+        { src: "assets/03-atlas-revealed.png", title: "Eye Atlas · Spot Mode Revealed (App Screenshot)", caption: "Panel-by-panel findings with Review, Got It, and Next Case buttons." },
+        { src: "assets/mock-ultrasound.png", title: "Ocular Ultrasound (Screen Mockup · Real App B-Scan)", caption: "Choroidal melanoma B-scan (Ch 8, Fig 8.4) with A-scan cue and 4-step guide." },
+        { src: "assets/04-oct-viewer.png", title: "Retinal OCT Viewer (App Screenshot)", caption: "Macular Telangiectasia type 2 panels with Clinical Pearl and reading steps." },
+        { src: "assets/mock-orbital.png", title: "Orbital CT / MRI (Screen Mockup · Real App MRI)", caption: "Optic nerve glioma axial T1 MRI (Ch 12, Fig 12-1) with multi-panel strip." },
+        { src: "assets/mock-visual-field.png", title: "Visual Field (Screen Mockup · Real App Humphrey 24-2)", caption: "Glaucomatous paracentral scotoma printout with reliability and pattern steps." },
+        { src: "assets/mock-osce.png", title: "OSCE Cases (Screen Mockup · Real App Clinical Photo)", caption: "Retina Case 1 clinical stem with revealable structured examiner questions." },
+        { src: "assets/mock-viva.png", title: "Viva Stations (Screen Mockup · Real App Clinical Photo)", caption: "HSV dendritic keratitis timed 5-minute station with examiner rubric items." },
+        { src: "assets/05-progress.png", title: "Progress & Mastery (App Screenshot)", caption: "Per-module completion ring, saved bookmarks, review queue, and chapter bars." }
       ];
 
-      var lightbox = document.getElementById("lightbox");
-      var lbImg = document.getElementById("lightbox-img");
-      var lbTitle = document.getElementById("lightbox-title");
-      var lbCaption = document.getElementById("lightbox-caption");
-      var lbClose = document.getElementById("lightbox-close");
-      var lbPrev = document.getElementById("lightbox-prev");
-      var lbNext = document.getElementById("lightbox-next");
-      var activeIndex = 0;
-      var lastTrigger = null;
+      var lb = document.getElementById("lightbox");
+      var lbImg = document.getElementById("lb-img");
+      var lbTitle = document.getElementById("lb-title");
+      var lbCaption = document.getElementById("lb-caption");
+      var lbClose = document.getElementById("lb-close");
+      var lbPrev = document.getElementById("lb-prev");
+      var lbNext = document.getElementById("lb-next");
+      var activeShot = 0;
+      var lastEl = null;
 
-      function renderShot(index) {
-        activeIndex = (index + shots.length) % shots.length;
-        var item = shots[activeIndex];
+      function showShot(idx) {
+        activeShot = (idx + shots.length) % shots.length;
+        var item = shots[activeShot];
         lbImg.src = item.src;
-        lbImg.alt = item.title + " — " + item.caption;
+        lbImg.alt = item.title;
         lbTitle.textContent = item.title;
         lbCaption.textContent = item.caption;
       }
 
-      function openLightbox(index, trigger) {
-        lastTrigger = trigger || null;
-        renderShot(index);
-        lightbox.classList.add("is-open");
-        lightbox.setAttribute("aria-hidden", "false");
+      function openLb(idx, trigger) {
+        lastEl = trigger || null;
+        showShot(idx);
+        lb.classList.add("is-open");
+        lb.setAttribute("aria-hidden", "false");
         document.body.style.overflow = "hidden";
         lbClose.focus();
       }
 
-      function closeLightbox() {
-        lightbox.classList.remove("is-open");
-        lightbox.setAttribute("aria-hidden", "true");
+      function closeLb() {
+        lb.classList.remove("is-open");
+        lb.setAttribute("aria-hidden", "true");
         document.body.style.overflow = "";
-        if (lastTrigger) {
-          lastTrigger.focus();
-        }
+        if (lastEl) lastEl.focus();
       }
 
-      document.querySelectorAll(".shot-trigger").forEach(function (btn) {
-        btn.addEventListener("click", function () {
-          openLightbox(parseInt(btn.getAttribute("data-lightbox-index"), 10) || 0, btn);
+      document.querySelectorAll("[data-shot]").forEach(function (el) {
+        el.addEventListener("click", function (e) {
+          e.stopPropagation();
+          openLb(parseInt(el.getAttribute("data-shot"), 10) || 0, el);
         });
       });
 
-      if (lbClose && lbPrev && lbNext && lightbox) {
-        lbClose.addEventListener("click", closeLightbox);
-        lbPrev.addEventListener("click", function () { renderShot(activeIndex - 1); });
-        lbNext.addEventListener("click", function () { renderShot(activeIndex + 1); });
-        lightbox.addEventListener("click", function (event) {
-          if (event.target === lightbox) {
-            closeLightbox();
-          }
-        });
-        document.addEventListener("keydown", function (event) {
-          if (!lightbox.classList.contains("is-open")) return;
-          if (event.key === "Escape") closeLightbox();
-          if (event.key === "ArrowLeft") renderShot(activeIndex - 1);
-          if (event.key === "ArrowRight") renderShot(activeIndex + 1);
+      if (lb && lbClose && lbPrev && lbNext) {
+        lbClose.addEventListener("click", closeLb);
+        lbPrev.addEventListener("click", function () { showShot(activeShot - 1); });
+        lbNext.addEventListener("click", function () { showShot(activeShot + 1); });
+        lb.addEventListener("click", function (e) { if (e.target === lb) closeLb(); });
+        document.addEventListener("keydown", function (e) {
+          if (!lb.classList.contains("is-open")) return;
+          if (e.key === "Escape") closeLb();
+          if (e.key === "ArrowLeft") showShot(activeShot - 1);
+          if (e.key === "ArrowRight") showShot(activeShot + 1);
         });
       }
 
